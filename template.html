@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Фортнайт клуб Wrapped</title>
+<meta name="description" content="Season recap of the Фортнайт клуб в НУ chat: story mode, personal cards, awards, lore and a chat-trivia dive game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: hero, sticky tab rail, one panel per tab; story mode and award details as overlays. Single dark "storm" look on purpose. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0b1a; --panel: #171431; --panel-2: #1f1b40; --line: #2e2960; --fg: #ece9ff; --muted: #a49ec9;
+  --storm: #8b5cf6; --storm-2: #c084fc; --uncommon: #4ade80; --rare: #38bdf8; --epic: #c084fc; --legend: #fbbf24; --common: #9ca3af; --hot: #f43f5e;
+  --display: "Lilita One", "Arial Black", Impact, sans-serif; --body: "Inter", system-ui, -apple-system, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-padding-top: 70px }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  background-image: radial-gradient(1200px 600px at 50% -200px, #2a1a5e 0%, transparent 70%); background-repeat: no-repeat }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 80px; display: grid; gap: 22px }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .4px; margin: 0; text-wrap: balance }
+.num { font-variant-numeric: tabular-nums }
+.muted { color: var(--muted) }
+button { font: inherit; color: inherit }
+
+.hero { text-align: center; display: grid; gap: 12px; justify-items: center }
+.prompt { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--panel) }
+.hero h1 { font-size: clamp(38px, 8.5vw, 80px); line-height: .95; background: linear-gradient(180deg, #fff 30%, var(--storm-2)); -webkit-background-clip: text; background-clip: text; color: transparent }
+.hero h1 small { display: block; font-size: .42em; color: var(--legend); -webkit-text-fill-color: var(--legend); margin-top: 8px }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center }
+.btn { font: 600 15px var(--body); border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer; color: #1a1033; background: var(--legend); box-shadow: 0 4px 0 #a16207 }
+.btn.alt { background: var(--panel-2); color: var(--fg); box-shadow: 0 4px 0 #0a0818; border: 1px solid var(--line) }
+.btn.green { background: var(--uncommon); box-shadow: 0 4px 0 #15803d }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a0818 }
+.btn:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 2px solid var(--storm-2); outline-offset: 2px }
+
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 10px 0; background: linear-gradient(var(--bg) 75%, transparent) }
+.tabs button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap }
+.tabs button[aria-selected="true"] { background: var(--storm); border-color: var(--storm); color: #fff }
+@media (max-width: 700px) { .tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none } .tabs::-webkit-scrollbar { display: none } }
+
+.tab { display: grid; gap: 18px }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: grid; gap: 14px; min-width: 0; align-content: start }
+.panel h2 { font-size: 25px }
+.panel h3 { font-family: var(--body); font-weight: 700; font-size: 16px }
+.sub { color: var(--muted); font-size: 13.5px; margin: -6px 0 0 }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.bign { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+.bign div { background: var(--panel-2); border-radius: 14px; padding: 14px 16px }
+.bign b { display: block; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1 }
+.bign span { color: var(--muted); font-size: 13px }
+.stat { background: var(--panel-2); border-radius: 14px; padding: 16px; display: grid; gap: 4px; align-content: start; min-width: 0 }
+.stat .k { font-size: 13px; font-weight: 700; color: var(--muted) }
+.stat b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1 }
+.stat p { margin: 0; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere }
+.q { font-style: italic; color: var(--fg); overflow-wrap: anywhere }
+.list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: li }
+.list li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 10px; background: var(--panel-2); border-radius: 10px; font-size: 14px; min-width: 0 }
+.list li::before { counter-increment: li; content: counter(li); font: 700 12px var(--mono); color: var(--muted) }
+.list li > span:first-child { min-width: 0; overflow-wrap: anywhere }
+.list li > span:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap }
+.list li small { display: block; color: var(--muted); font-size: 12.5px }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: 12.5px; margin: 2px }
+
+.vbars { display: flex; align-items: end; gap: 3px; height: 150px; border-bottom: 1px solid var(--line) }
+.vbars div { flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; height: 100%; min-width: 0 }
+.vbars i { width: 100%; border-radius: 4px 4px 0 0; display: block; min-height: 1px }
+.vbars em { font: normal 10px var(--mono); color: var(--muted); margin-bottom: 2px; white-space: nowrap }
+.xl { display: flex; gap: 3px; font: 10px var(--mono); color: var(--muted) }
+.xl span { flex: 1; text-align: center; min-width: 0; overflow: hidden; white-space: nowrap }
+.hbar { display: grid; grid-template-columns: minmax(70px, 150px) 1fr 64px; gap: 8px; align-items: center; font-size: 13.5px }
+.hbar > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.hbar i { display: block; height: 14px; border-radius: 4px; background: var(--c, var(--storm)) }
+.hbar > span:last-child { font-family: var(--mono); text-align: right; color: var(--muted); font-size: 12.5px }
+.legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted) } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px }
+.cloud { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline }
+.cloud span { line-height: 1.1 }
+
+/* my wrapped */
+.pick { display: flex; gap: 10px; flex-wrap: wrap }
+input[type=search], input[type=text], select { font: 500 15px var(--body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 0 }
+.pick input { width: 180px } .pick select { width: 240px }
+.card { border-radius: 20px; padding: 22px; display: grid; gap: 14px; border: 1px solid var(--line); background: linear-gradient(140deg, #13324a 0%, #1a1440 45%, #3b1263 100%) }
+.card-top { display: flex; justify-content: space-between; gap: 16px; align-items: start }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; color: var(--uncommon); text-transform: uppercase }
+.card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.05; margin: 4px 0 8px; overflow-wrap: anywhere }
+.tag { display: inline-block; font-family: var(--mono); font-size: 13px; border: 1px solid #ffffff33; border-radius: 8px; padding: 4px 10px; background: #00000033 }
+.total { text-align: right } .total b { font-family: var(--display); font-weight: 400; font-size: 52px; color: var(--uncommon); line-height: 1; display: block }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
+.tiles div { background: #0000004d; border-radius: 12px; padding: 12px; text-align: center }
+.tiles b { font-family: var(--mono); font-size: 21px; display: block } .tiles span { color: var(--muted); font-size: 12.5px }
+.clock { background: #0000004d; border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px }
+.clock .row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap }
+.bars { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 70px }
+.bars i { display: block; background: #ffffff2e; border-radius: 3px 3px 0 0; min-height: 3px }
+.bars i.n { background: var(--storm) } .bars i.pk { background: var(--uncommon) }
+.hrs { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; font: 10px var(--mono); color: var(--muted); text-align: center }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.duo > div { background: #0000004d; border-radius: 12px; padding: 12px 14px; font-size: 14px; min-width: 0; overflow-wrap: anywhere }
+
+/* tables */
+.tablewrap { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums }
+th { text-align: left; font: 600 11px var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap }
+td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap } td.r, th.r { text-align: right }
+
+/* awards */
+.awards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+.award { text-align: left; border-radius: 14px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line); border-top: 4px solid var(--c); display: grid; gap: 3px; align-content: start; cursor: pointer }
+.award:hover { border-color: var(--c) }
+.award .tier { font: 700 10px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--c) }
+.award h3 { font-family: var(--display); font-weight: 400; font-size: 19px } .award .who { font-weight: 700 } .award p { margin: 0; color: var(--muted); font-size: 13px }
+
+/* game */
+.dive { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px }
+.sea { position: relative; border-radius: 18px; overflow: hidden; min-height: 420px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, #7dd3fc 0 14%, #0ea5e9 14% 22%, #0369a1 40%, #082f49 65%, #05051a 90%) }
+.sea .boat { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); font-size: 34px }
+.sea .diver { position: absolute; left: 50%; transform: translate(-50%, -50%); font-size: 30px; transition: top .9s cubic-bezier(.3, .7, .3, 1) }
+.sea .marks { position: absolute; right: 10px; top: 22%; bottom: 4%; display: flex; flex-direction: column; justify-content: space-between; font: 11px var(--mono); color: #ffffffaa; text-align: right }
+.sea .hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; font: 700 13px var(--mono); color: #0b1e33 }
+.sea .box { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); background: #0d0b1aee; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px }
+.sea .box h3 { font-family: var(--display); font-weight: 400; font-size: 21px }
+.sea .row { display: flex; gap: 8px } .sea .row input { flex: 1 }
+.timer { height: 6px; border-radius: 3px; background: #ffffff22; overflow: hidden } .timer i { display: block; height: 100%; background: var(--legend); width: 100% }
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 12px; text-align: center }
+.tiers div { background: var(--panel-2); border-radius: 10px; padding: 6px 4px }
+.res { font-size: 14px } .res b { color: var(--uncommon) } .res.bad b { color: var(--hot) }
+
+/* quiz */
+.quizq { font-size: 18px; background: var(--panel-2); border-radius: 14px; padding: 16px; font-style: italic; overflow-wrap: anywhere }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.opts button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 10px; cursor: pointer; font-weight: 600 }
+.opts button.ok { background: #14532d; border-color: var(--uncommon) } .opts button.no { background: #4c0519; border-color: var(--hot) }
+
+/* timeline */
+.tl { display: grid; gap: 10px }
+.tl > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 14px; background: var(--panel-2); border-radius: 12px; min-width: 0 }
+.tl .m { font: 700 13px var(--mono); color: var(--legend) } .tl .m small { display: block; color: var(--muted); font-weight: 500 }
+.tl p { margin: 0; font-size: 14px; overflow-wrap: anywhere } .tl ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--muted) }
+
+/* mbti */
+.mbti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
+.mbti > div { background: var(--panel-2); border-radius: 12px; padding: 12px; min-width: 0; border-top: 3px solid var(--c) }
+.mbti b { font-family: var(--mono) } .mbti small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px }
+
+/* overlays */
+.overlay { position: fixed; inset: 0; background: #05040cee; z-index: 50; display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+.story-in { width: min(560px, 100%); display: grid; gap: 14px }
+.prog { display: flex; gap: 4px } .prog i { flex: 1; height: 4px; border-radius: 2px; background: #ffffff33; overflow: hidden; display: block }
+.prog i b { display: block; height: 100%; width: 0; background: #fff } .prog i.done b { width: 100% }
+@keyframes fill { from { width: 0 } to { width: 100% } }
+.prog i.on b { animation: fill 6s linear forwards } .paused .prog i.on b { animation-play-state: paused }
+.slide { border-radius: 22px; padding: 30px 26px; min-height: 430px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; background: var(--g) }
+.slide .k { font: 700 13px var(--mono); letter-spacing: 2.5px; text-transform: uppercase; opacity: .85 }
+.slide .big { font-family: var(--display); font-size: clamp(44px, 12vw, 80px); line-height: .95; align-self: end; overflow-wrap: anywhere }
+.slide .txt { font-size: 17px; line-height: 1.45; margin-top: 12px }
+.slide .sq { border: 1px solid #ffffff40; border-radius: 14px; padding: 12px 16px; font-style: italic; font-size: 15px; background: #00000026; overflow-wrap: anywhere }
+.nav { display: flex; justify-content: space-between; gap: 8px } .nav .btn { padding: 10px 14px }
+.modal { width: min(560px, 100%); max-height: 86vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: grid; gap: 12px }
+
+@media (prefers-reduced-motion: reduce) { .prog i.on b { animation: none; width: 100% } .btn:active { transform: none } .sea .diver { transition: none } }
+@media (max-width: 900px) { .awards, .mbti { grid-template-columns: repeat(2, 1fr) } .grid3 { grid-template-columns: 1fr 1fr } .dive { grid-template-columns: 1fr } }
+@media (max-width: 700px) {
+  .bign, .tiles { grid-template-columns: 1fr 1fr } .grid2, .grid3, .duo { grid-template-columns: 1fr }
+  .card-top { flex-direction: column } .total { text-align: left } .pick input, .pick select { flex: 1 1 140px; width: auto }
+  .tl > div { grid-template-columns: 1fr; gap: 4px }
+}
+@media (max-width: 460px) { .awards, .mbti, .opts { grid-template-columns: 1fr } .panel, .card { padding: 16px } .vbars em { display: none } .tiers { grid-template-columns: 1fr 1fr } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="prompt">~/фортнайт-клуб $ ./wrapped --season 2025-26</span>
+    <h1>Фортнайт клуб в НУ<small>WRAPPED</small></h1>
+    <div class="muted num" id="meta"></div>
+    <div class="cta">
+      <button class="btn green" data-go="dive">🤿 Play Фортнайт Dive</button>
+      <button class="btn" id="play">▶ Story mode</button>
+      <button class="btn alt" data-go="wrapped">🪪 My Wrapped</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <!-- 0 DIVE -->
+  <section class="tab" id="tab-dive" role="tabpanel">
+    <div class="dive">
+      <div class="panel">
+        <div class="head"><div><h2>🤿 Фортнайт Dive</h2><p class="sub">7 prompts, 25 s each. Type a real answer from the chat. Obvious answers float near the boat; deep cuts sink you to 1000 m.</p></div></div>
+        <div class="sea" id="sea">
+          <div class="hud"><span id="g-depth">DEPTH 0 m</span><span id="g-step">PROMPT – / 7</span></div>
+          <div class="boat" aria-hidden="true">⛵</div>
+          <div class="diver" id="diver" style="top:22%" aria-hidden="true">🤿</div>
+          <div class="marks" aria-hidden="true"><span>0 m</span><span>1750 m</span><span>3500 m</span><span>5250 m</span><span>7000 m</span></div>
+          <div class="box" id="g-box"></div>
+        </div>
+        <div class="tiers"><div>🦐 Plankton<br>150–490 m</div><div>🌊 Twilight<br>500–740 m</div><div>🦑 Abyss<br>750–910 m</div><div>💎 Rare<br>920–1000 m</div></div>
+      </div>
+      <div class="panel">
+        <h2>🏆 Your dives</h2>
+        <p class="sub">Saved in this browser only. Share your score in the chat to flex.</p>
+        <ol class="list" id="g-board"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 WRAPPED -->
+  <section class="tab" id="tab-wrapped" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="head">
+        <div><h2>🪪 My Wrapped</h2><p class="sub">Pick any of the players who ever typed in the chat</p></div>
+        <div class="pick"><input id="q" type="search" placeholder="Search a name" autocomplete="off" aria-label="Search a name"><select id="who" aria-label="Player"></select></div>
+      </div>
+      <div class="card" id="card"></div>
+    </div>
+  </section>
+
+  <!-- 2 OVERVIEW -->
+  <section class="tab" id="tab-overview" role="tabpanel" hidden>
+    <div class="panel"><div class="bign num" id="bign"></div></div>
+    <div class="panel"><h2>📉 Semester survival index</h2><p class="sub">Every semester the chat got louder and filthier</p><div class="grid2" id="sems" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div></div>
+    <div class="grid3" id="funnies"></div>
+    <div class="grid2">
+      <div class="panel"><h2>🔁 Déjà vu questions</h2><p class="sub">Asked again and again, word for word</p><ol class="list" id="dejavu"></ol></div>
+      <div class="panel"><h2>🏛️ Campus spots</h2><p class="sub">Where the chat says it is (or should be)</p><div id="campus" style="display:grid;gap:6px"></div></div>
+      <div class="panel"><h2>🗣️ Language mix</h2><p class="sub">Text messages by language</p><div id="lang" style="display:grid;gap:6px"></div></div>
+      <div class="panel"><h2>🖼️ Media breakdown</h2><div id="media" style="display:grid;gap:6px"></div></div>
+    </div>
+    <div class="panel"><h2>🧠 Rent-free obsessions</h2><p class="sub">Names and words the chat cannot stop typing</p><div class="grid3" id="gags"></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>🔤 Top vocabulary</h2><p class="sub">Filler words removed</p><div class="cloud" id="cloud"></div></div>
+      <div class="panel"><h2>❤️ Top reactions</h2><div id="reacts" style="display:grid;gap:6px"></div></div>
+    </div>
+  </section>
+
+  <!-- 3 TIME & SOCIAL -->
+  <section class="tab" id="tab-time" role="tabpanel" hidden>
+    <div class="grid2">
+      <div class="panel"><h2>🕐 Messages by hour</h2><p class="sub" id="hourSub"></p><div class="vbars" id="hours" style="height:130px"></div><div class="xl" id="hoursX"></div></div>
+      <div class="panel"><h2>📅 Messages by weekday</h2><p class="sub" id="wdSub"></p><div class="vbars" id="wd" style="height:130px"></div><div class="xl" id="wdX"></div></div>
+    </div>
+    <div class="panel"><h2>📈 Activity rollercoaster</h2><p class="sub">Messages per month. A dead summer, then Fall '26 hit like a storm surge</p><div class="vbars" id="months"></div><div class="xl" id="monthsX"></div></div>
+    <div class="panel"><h2>🤬 Swearflation</h2><p class="sub">Share of messages with a swear, per month (months under 100 messages skipped)</p><div class="vbars" id="swear"></div><div class="xl" id="swearX"></div></div>
+    <div class="panel"><h2>📚 Калк vs exam panic, by month</h2><div class="legend"><span><i style="background:var(--rare)"></i>калк mentions</span><span><i style="background:var(--hot)"></i>мидки / файналы / экзамены</span></div><div class="vbars" id="topicM"></div><div class="xl" id="topicMX"></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>🔥 Busiest days</h2><ol class="list" id="busiest"></ol></div>
+      <div class="panel"><h2>👥 Top 15 all-time</h2><div id="top15" style="display:grid;gap:5px"></div></div>
+      <div class="panel"><h2>🤝 Reply BFFs</h2><p class="sub">Most replies between two people, both directions</p><ol class="list" id="bffs"></ol></div>
+      <div class="panel"><h2>⭐ Most reactions received</h2><ol class="list" id="reactRec"></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 MONTHLY -->
+  <section class="tab" id="tab-monthly" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="head"><div><h2>📈 Top 10 by month</h2><p class="sub">Who carried each month</p></div><select id="monthSel" aria-label="Month"></select></div>
+      <ol class="list" id="monthTop"></ol>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h2>🔥 Ironman streaks</h2><p class="sub">Most consecutive days with a message</p><ol class="list" id="streaks"></ol></div>
+      <div class="panel"><h2>⚡ Fastest fingers</h2><p class="sub">Median reply time, 200+ messages</p><ol class="list" id="fast"></ol></div>
+      <div class="panel"><h2>📅 Every-month regulars</h2><p class="sub" id="regSub"></p><ol class="list" id="regulars"></ol></div>
+      <div class="panel"><h2>🚀 Benchwarmer → MVP</h2><p class="sub">Share of messages, Fall '25 vs Fall '26</p><ol class="list" id="improved"></ol></div>
+      <div class="panel"><h2>👻 Last words before vanishing</h2><p class="sub">Nothing in the last 60 days</p><ol class="list" id="retired"></ol></div>
+      <div class="panel"><h2>🤐 Talking to the wall</h2><p class="sub">Share of messages with no reply and no reaction, 100+ messages</p><ol class="list" id="wall"></ol></div>
+      <div class="panel"><h2>🥊 Fastest 1v1 debates</h2><p class="sub">Reply ping-pong under 3 minutes</p><ol class="list" id="debates"></ol></div>
+      <div class="panel"><h2>🫠 Ratio'd hall</h2><p class="sub">Replies that got more reactions than the original</p><ol class="list" id="ratio"></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 AWARDS -->
+  <section class="tab" id="tab-awards" role="tabpanel" hidden>
+    <div class="panel">
+      <h2>🤬 Profanity leaderboard</h2><p class="sub">Tap any award card below for its full top 10</p>
+      <div class="grid2"><div><h3>Most total swears</h3><ol class="list" id="swTot"></ol></div><div><h3>Highest swear rate (200+ msgs)</h3><ol class="list" id="swRate"></ol></div></div>
+    </div>
+    <div class="panel"><div class="head"><div><h2 id="awTitle">🏆 Awards</h2><p class="sub">Rate awards need 200+ messages to qualify</p></div></div><div class="awards" id="awards"></div></div>
+  </section>
+
+  <!-- 6 COURSES -->
+  <section class="tab" id="tab-courses" role="tabpanel" hidden>
+    <div class="panel"><h2>🎓 Courses, ranked by suffering</h2><p class="sub">Mentions across the whole chat, who brings it up most, and the best quote</p><div class="grid2" id="courses"></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>😰 Panic words</h2><div id="panic" style="display:grid;gap:6px"></div></div>
+      <div class="panel"><h2>🎮 Games discussed</h2><p class="sub">For a Fortnite club, Fortnite barely comes up</p><div id="games" style="display:grid;gap:6px"></div></div>
+    </div>
+  </section>
+
+  <!-- 7 MBTI -->
+  <section class="tab" id="tab-mbti" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="head"><div><h2>🧬 Chat MBTI</h2><p class="sub">Typed from chat behaviour only: volume (E/I), questions and message length (N/S), laughs and reactions vs swears (F/T), regular daytime posting vs night chaos (J/P). 50+ messages.</p></div>
+      <input id="mbtiQ" type="search" placeholder="Find a player" aria-label="Find a player in MBTI"></div>
+      <div class="mbti" id="mbti"></div>
+      <p class="sub" id="lurkers"></p>
+    </div>
+  </section>
+
+  <!-- 8 LORE -->
+  <section class="tab" id="tab-lore" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="head"><div><h2>🎮 Who said it?</h2><p class="sub">Real messages from the chat. Prove you actually read it.</p></div><b class="num" id="qzScore">Score: 0 / 0</b></div>
+      <div class="quizq" id="qzText"></div><div class="opts" id="qzOpts"></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="muted" id="qzMsg"></span><button class="btn alt" id="qzNext">Next →</button></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h2>🏷️ Title evolution</h2><p class="sub">Every rename of the chat</p><ol class="list" id="titles"></ol></div>
+      <div class="panel"><h2>🧵 Deepest reply threads</h2><ol class="list" id="deep"></ol></div>
+    </div>
+    <div class="panel"><h2>📜 Chronicles</h2><p class="sub">Month by month: volume, MVP, the loudest day and the most-reacted line</p><div class="tl" id="chron"></div></div>
+  </section>
+
+  <!-- 9 POLLS -->
+  <section class="tab" id="tab-polls" role="tabpanel" hidden>
+    <div class="panel"><h2>🗳️ Poll hall of fame</h2><p class="sub" id="pollSub"></p><div class="grid2" id="polls"></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>📢 Top forwarded sources</h2><ol class="list" id="fwd"></ol></div>
+      <div class="panel"><h2>🔗 Top shared domains</h2><ol class="list" id="domains"></ol></div>
+      <div class="panel"><h2>📌 Pin graveyard</h2><ol class="list" id="pins"></ol></div>
+      <div class="panel"><h2>💖 Most beloved messages</h2><ol class="list" id="beloved"></ol></div>
+    </div>
+    <div class="panel"><h2>💀 Most tragic (😭 👎 🤡)</h2><ol class="list" id="tragic"></ol></div>
+  </section>
+</div>
+
+<div class="overlay" id="story" hidden role="dialog" aria-modal="true" aria-label="Story mode">
+  <div class="story-in">
+    <div class="prog" id="prog"></div>
+    <div id="slide"></div>
+    <div class="nav"><button class="btn alt" id="prev">← Prev</button><button class="btn alt" id="pause">❚❚ Pause</button><button class="btn alt" id="close">✕ Close</button><button class="btn" id="next">Next →</button></div>
+  </div>
+</div>
+<div class="overlay" id="awModal" hidden role="dialog" aria-modal="true" aria-label="Award top 10"><div class="modal" id="awBody"></div></div>
+
+<script>
+const D = __DATA__;
+const G = D.g, P = D.p;
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n).toLocaleString('en-US');
+const pct = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : '–';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mLabel = k => MON[+k.slice(5) - 1] + " '" + k.slice(2, 4);
+const dLabel = d => MON[+d.slice(5, 7) - 1] + ' ' + +d.slice(8, 10) + ', ' + d.slice(0, 4);
+const secs = s => s == null ? '–' : s < 60 ? s + 's' : s < 3600 ? Math.round(s / 60) + 'm' : s < 172800 ? Math.round(s / 3600) + 'h' : Math.round(s / 86400) + 'd';
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
+const peak = h => h.indexOf(Math.max(...h));
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v) } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }};
+const li = (main, side, small) => `<li><span>${main}${small ? `<small>${small}</small>` : ''}</span><span>${side}</span></li>`;
+const hbars = (el, rows, color, f = fmt) => { const max = Math.max(...rows.map(r => r[1]), 1); $(el).innerHTML = rows.map(([k, v]) => `<div class="hbar" style="--c:${color}"><span title="${esc(k)}">${esc(k)}</span><i style="width:${Math.max(1, 100 * v / max)}%"></i><span>${f(v)}</span></div>`).join(''); };
+function vbars(el, xl, rows, color, labelFn = () => '') {
+  const max = Math.max(...rows.map(r => r[1]), 1);
+  $(el).innerHTML = rows.map(([k, v, c]) => `<div title="${esc(k)}: ${labelFn(v) || fmt(v)}"><em>${labelFn(v)}</em><i style="height:${100 * v / max}%;background:${c || color}"></i></div>`).join('');
+  $(xl).innerHTML = rows.map(([k]) => `<span>${esc(k)}</span>`).join('');
+}
+const RATE = 200;
+const elig = P.filter(p => p.n >= RATE);
+const topList = (list, f, dir = 1, n = 10) => list.filter(p => f(p) != null && !Number.isNaN(f(p))).slice().sort((a, b) => dir * (f(b) - f(a))).slice(0, n);
+
+// ---------------- tabs ----------------
+const TABS = [['dive', '🤿 Dive'], ['wrapped', '🪪 My Wrapped'], ['overview', '📊 Overview & Funnies'], ['time', '⏰ Time & Social'], ['monthly', '📈 Monthly Top 10'],
+  ['awards', '🏆 Awards'], ['courses', '🎓 Courses & Campus'], ['mbti', '🧬 MBTI'], ['lore', '🗺️ Lore & Quiz'], ['polls', '📡 Polls, Pins & Msgs']];
+$('#tabs').innerHTML = TABS.map(([id, l]) => `<button role="tab" data-tab="${id}" aria-controls="tab-${id}">${l}</button>`).join('');
+function go(id, scroll) {
+  if (!TABS.some(t => t[0] === id)) id = 'dive';
+  TABS.forEach(([t]) => { $('#tab-' + t).hidden = t !== id; $(`[data-tab="${t}"]`).setAttribute('aria-selected', t === id); });
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  if (scroll) $('#tabs').scrollIntoView({behavior: 'smooth'});
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go, true)));
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+$('#meta').textContent = `${mLabel(G.months[0])} – ${mLabel(G.months.at(-1))} • ${fmt(G.total)} messages • ${P.length} players • ${G.activeDays} active days`;
+
+// ---------------- MBTI (needed by cards) ----------------
+const med = a => { const s = a.slice().sort((x, y) => x - y); return s[s.length >> 1]; };
+const typed = P.filter(p => p.n >= 50);
+const span = p => daysBetween(p.first, p.last);
+const axes = {
+  E: p => p.n, N: p => p.q / p.n + p.avgLen / 100, F: p => (p.laugh + p.reacts - p.sw) / p.n, J: p => p.days / span(p) - p.night / p.n
+};
+const mids = Object.fromEntries(Object.entries(axes).map(([k, f]) => [k, med(typed.map(f))]));
+const typeOf = p => p.n < 50 ? null : (axes.E(p) >= mids.E ? 'E' : 'I') + (axes.N(p) >= mids.N ? 'N' : 'S') + (axes.F(p) >= mids.F ? 'F' : 'T') + (axes.J(p) >= mids.J ? 'J' : 'P');
+P.forEach(p => p.mbti = typeOf(p));
+const MB = {INTJ: 'Architect', INTP: 'Logician', ENTJ: 'Commander', ENTP: 'Debater', INFJ: 'Advocate', INFP: 'Mediator', ENFJ: 'Protagonist', ENFP: 'Campaigner',
+  ISTJ: 'Logistician', ISFJ: 'Defender', ESTJ: 'Executive', ESFJ: 'Consul', ISTP: 'Virtuoso', ISFP: 'Adventurer', ESTP: 'Entrepreneur', ESFP: 'Entertainer'};
+
+function archetype(p) {
+  const r = k => p[k] / p.n, tags = [];
+  if (p.mbti) tags.push(p.mbti);
+  const ph = peak(p.h);
+  tags.push(r('night') > .1 ? 'Ночной гоблин 🌙' : ph < 12 ? 'Утренний дроп ☀️' : ph >= 21 ? 'Late-game player 🌆' : 'Дневной лутер 🎒');
+  if (r('sw') > .15) tags.push('Сапожник 🤬'); else if (r('laugh') > .1) tags.push('Хахакающий 😂'); else if (r('st') > .1) tags.push('Стикерпак 🧸');
+  else if (r('ci') > .02) tags.push('Кружочник ⭕'); else if (p.sw === 0 && p.n > 30) tags.push('Чистый рот 😇');
+  tags.push(p.streak + 'd streak');
+  return tags.join(' • ');
+}
+
+// ---------------- MY WRAPPED ----------------
+const sel = $('#who');
+function fillSelect(filter = '') {
+  const f = filter.trim().toLowerCase(), cur = sel.value;
+  const list = P.filter(p => !f || p.name.toLowerCase().includes(f));
+  sel.innerHTML = list.map(p => `<option value="${p.rank}">#${p.rank} ${esc(p.name)} (${fmt(p.n)})</option>`).join('');
+  if (list.some(p => String(p.rank) === cur)) sel.value = cur;
+  if (list.length) render(+sel.value);
+}
+function render(rank) {
+  const p = P[rank - 1], ph = peak(p.h), maxH = Math.max(...p.h, 1);
+  const topPct = Math.max(1, Math.round(100 * rank / P.length));
+  const bars = p.h.map((v, i) => `<i class="${i === ph ? 'pk' : i < 5 ? 'n' : ''}" style="height:${Math.max(4, 100 * v / maxH)}%" title="${String(i).padStart(2, '0')}:00 — ${v}"></i>`).join('');
+  const hrs = p.h.map((_, i) => `<span>${i % 3 ? '' : i}</span>`).join('');
+  const buddies = p.buddies.length ? p.buddies.map(([n, c]) => `${esc(n)} (${c}×)`).join(' • ') : 'nobody yet';
+  $('#card').innerHTML = `
+    <div class="card-top">
+      <div style="min-width:0"><div class="eyebrow">Rank #${rank} / ${P.length} • top ${topPct}%</div><h3>${esc(p.name)}</h3><span class="tag">${esc(archetype(p))}</span></div>
+      <div class="total"><b class="num">${fmt(p.n)}</b><span class="muted">messages • ${pct(p.n, G.total)} of chat</span></div>
+    </div>
+    <div class="tiles">
+      <div><b>${p.streak}d</b><span>Best streak (${p.days}d total)</span></div>
+      <div><b>${String(ph).padStart(2, '0')}:00</b><span>Peak hour</span></div>
+      <div><b>${secs(p.medReply)}</b><span>Median reply</span></div>
+      <div><b>${fmt(p.reacts)}⭐</b><span>Reacts received</span></div>
+    </div>
+    <div class="clock">
+      <div class="row"><span>🌙 24h clock (00h → 23h), purple = 00–04</span><span>${pct(p.night, p.n)} after midnight • Ignored: ${pct(p.ignored, p.n)}</span></div>
+      <div class="bars">${bars}</div><div class="hrs">${hrs}</div>
+    </div>
+    <div class="duo">
+      <div>🤝 <b>Top reply buddies:</b> ${buddies}</div>
+      <div>📊 <b>Habits:</b> ${p.q} questions • ${p.sw} swears (${pct(p.sw, p.n)}) • ${p.laugh} laughs • ${p.st} stickers${p.stk ? ' (fav ' + p.stk + ')' : ''} • ${p.ci} кружочки • ${p.vo} voice • ${p.ed} edits</div>
+      <div>🗣️ <b>Signature words:</b> ${p.sig.length ? p.sig.map(esc).join(', ') : 'too quiet to tell'} • replied to ${fmt(p.repGot)} times${p.kz ? ` • ${pct(p.kz, p.n)} қазақша` : ''}</div>
+      <div>📜 <b>Longest message:</b> ${fmt(p.longLen)} chars <span class="q">“${esc(p.long)}”</span></div>
+    </div>
+    <div class="muted" style="font-size:13px">First message ${dLabel(p.first)} • last ${dLabel(p.last)}${p.mbti ? ` • ${p.mbti} “${MB[p.mbti]}”` : ''}</div>`;
+}
+$('#q').addEventListener('input', e => fillSelect(e.target.value));
+sel.addEventListener('change', () => { render(+sel.value); store.set('fk-who', sel.value); });
+fillSelect(); { const w = store.get('fk-who', '1'); if (P[w - 1]) { sel.value = w; render(+w); } }
+
+// ---------------- OVERVIEW ----------------
+$('#bign').innerHTML = [
+  [fmt(G.total), `messages, ~${Math.round(G.total / G.activeDays)}/active day`], [fmt(G.totSw), 'swears'], [fmt(G.laughs), 'messages laughing'], [fmt(G.replies), 'replies'],
+  [fmt(Math.round(G.words / 300)), 'book pages of text 📖'], [fmt(G.media.sticker || 0), 'stickers'], [fmt(G.media.circle || 0), 'кружочки'], [fmt(G.edited), 'edited messages']
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('#sems').innerHTML = D.sem.map(s => `<div class="stat"><span class="k">${esc(s.name)}</span><b>${fmt(s.n)}</b><p>${s.perDay} msgs/day • MVP ${esc(s.top)}</p><p>Swear ${s.sw}% • Night ${s.night}% • Laugh ${s.laugh}%</p></div>`).join('');
+const gapD = Math.floor(D.gap.sec / 86400), gapH = Math.floor(D.gap.sec % 86400 / 3600);
+$('#funnies').innerHTML = [
+  ['⚡ Fastest firefight', `${D.fire.n} msgs / min`, `${esc(D.fire.at)} — led by ${D.fire.who.map(w => esc(w[0]) + ' (' + w[1] + ')').join(', ')}`],
+  ['🤫 Longest silence', `${gapD}d ${gapH}h`, `${dLabel(D.gap.a[0])} → ${dLabel(D.gap.b[0])}. Broken by ${esc(D.gap.b[1])}: <span class="q">“${esc(D.gap.b[2])}”</span>`],
+  ['✏️ Edit of shame', `${secs(D.edit.sec)} later`, `${esc(D.edit.who)} edited a message from ${dLabel(D.edit.d)}: <span class="q">“${esc(D.edit.t)}”</span>`],
+  ['😂 Longest laugh', `${D.laugh[0]} chars`, `${esc(D.laugh[1])}: <span class="q">${esc(D.laugh[2])}</span>`],
+  ['⌨️ Keyboard smash record', `${D.smash[0].length} chars`, `${esc(D.smash[1])}, ${D.smash[2] ? dLabel(D.smash[2]) : ''}: <span class="q">${esc(D.smash[0])}</span>`],
+  ['🔮 2027 forecast', `${D.forecast.sw}%`, `of messages will contain a swear by Nov 2027 if the trend holds (+${D.forecast.slope} points a month).`]
+].map(([k, b, p]) => `<div class="stat"><span class="k">${k}</span><b>${b}</b><p>${p}</p></div>`).join('');
+$('#dejavu').innerHTML = D.dejavu.map(([q, c]) => li(`<span class="q">“${esc(q)}”</span>`, c + '×')).join('');
+hbars('#campus', D.campus.map(c => [c.k, c.n]), 'var(--rare)');
+hbars('#lang', D.lang, 'var(--uncommon)', v => pct(v, D.lang.reduce((a, x) => a + x[1], 0)));
+const MEDIA = {sticker: 'Stickers', photo: 'Photos', circle: 'Кружочки', document: 'Files', webpage: 'Link previews', voice: 'Voice notes', gif: 'GIFs', poll: 'Polls', dice: 'Dice 🎲', story: 'Stories', video: 'Videos'};
+hbars('#media', Object.entries(G.media).map(([k, v]) => [MEDIA[k] || k, v]), 'var(--storm)');
+$('#gags').innerHTML = D.gags.map(g => `<div class="stat"><span class="k">${esc(g.k)}</span><b>${fmt(g.n)}×</b><p>Top fan: ${esc(g.who)} (${g.whoN})</p>${g.q ? `<p class="q">“${esc(g.q)}” — ${esc(g.qBy)}</p>` : ''}</div>`).join('');
+{ const max = D.words[0][1], cols = ['var(--fg)', 'var(--storm-2)', 'var(--legend)', 'var(--rare)', 'var(--uncommon)'];
+  $('#cloud').innerHTML = D.words.map(([w, c], i) => `<span style="font-size:${13 + 22 * Math.sqrt(c / max)}px;color:${cols[i % 5]}" title="${c}×">${esc(w)}</span>`).join(''); }
+hbars('#reacts', G.react.filter(r => r[0] !== 'custom').slice(0, 10).map(([e, c]) => [e, c]), 'var(--hot)');
+
+// ---------------- TIME & SOCIAL ----------------
+{ const pk = peak(G.hours), lo = G.hours.indexOf(Math.min(...G.hours));
+  $('#hourSub').textContent = `Peak at ${pk}:00 (${fmt(G.hours[pk])}); at ${lo}:00 (${G.hours[lo]}) even this chat sleeps.`; }
+vbars('#hours', '#hoursX', G.hours.map((v, i) => [i % 3 ? '' : String(i), v, i < 5 ? 'var(--storm)' : null]), 'var(--rare)');
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+{ const pk = peak(G.wd), lo = G.wd.indexOf(Math.min(...G.wd)); $('#wdSub').textContent = `${WD[pk]} is the loudest (${fmt(G.wd[pk])}), ${WD[lo]} the quietest (${fmt(G.wd[lo])}).`; }
+vbars('#wd', '#wdX', G.wd.map((v, i) => [WD[i], v]), 'var(--uncommon)', v => (v / 1000).toFixed(1) + 'k');
+vbars('#months', '#monthsX', G.months.map((k, i) => [mLabel(k), G.mcount[i]]), 'var(--storm)', v => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v);
+vbars('#swear', '#swearX', G.months.map((k, i) => [k, G.swMonth[i]]).filter(([, v]) => v[1] >= 100).map(([k, v]) => [mLabel(k), 100 * v[0] / v[1]]), 'var(--hot)', v => v.toFixed(1) + '%');
+{ // grouped bars: two series per month
+  const a = D.topicMonth['калк'], b = D.topicMonth['мидки/файналы'], max = Math.max(...a, ...b, 1);
+  $('#topicM').innerHTML = G.months.map((k, i) => `<div style="flex-direction:row;align-items:end;gap:1px" title="${mLabel(k)}: калк ${a[i]}, exams ${b[i]}"><i style="height:${100 * a[i] / max}%;background:var(--rare)"></i><i style="height:${100 * b[i] / max}%;background:var(--hot)"></i></div>`).join('');
+  $('#topicMX').innerHTML = G.months.map(k => `<span>${mLabel(k)}</span>`).join(''); }
+$('#busiest').innerHTML = G.busiest.map(([d, c, w]) => li(dLabel(d), fmt(c) + ' msgs', 'MVP: ' + esc(w))).join('');
+hbars('#top15', P.slice(0, 15).map(p => [p.name, p.n]), 'var(--storm)');
+$('#bffs').innerHTML = D.bffs.map(([a, b, c]) => li(`${esc(a)} ↔ ${esc(b)}`, fmt(c))).join('');
+$('#reactRec').innerHTML = topList(P, p => p.reacts).map(p => li(esc(p.name), fmt(p.reacts) + ' ⭐', `${(p.reacts / p.n).toFixed(2)} per message`)).join('');
+
+// ---------------- MONTHLY ----------------
+$('#monthSel').innerHTML = G.months.slice().reverse().map(k => `<option value="${k}">${mLabel(k)} (${fmt(G.mcount[G.months.indexOf(k)])})</option>`).join('');
+const showMonth = k => { $('#monthTop').innerHTML = D.monthly[k].map(([n, c], i) => li((['🥇', '🥈', '🥉'][i] || '') + ' ' + esc(n), fmt(c))).join(''); };
+$('#monthSel').addEventListener('change', e => showMonth(e.target.value)); showMonth(G.months.at(-1));
+$('#streaks').innerHTML = topList(P, p => p.streak, 1, 8).map(p => li(esc(p.name), p.streak + 'd', p.days + ' active days')).join('');
+$('#fast').innerHTML = topList(elig, p => p.medReply, -1, 8).map(p => li(esc(p.name), secs(p.medReply))).join('');
+$('#regSub').textContent = `Months with at least one message, out of ${D.regularsOf} active months`;
+$('#regulars').innerHTML = D.regulars.map(([n, a, b]) => li(esc(n), `${a}/${b}`)).join('');
+$('#improved').innerHTML = D.improved.map(([n, a, b]) => li(esc(n), `${a}% → ${b}%`)).join('');
+$('#retired').innerHTML = D.retired.map(([n, c, d, w]) => li(esc(n), dLabel(d), `“${esc(w)}”`)).join('');
+$('#wall').innerHTML = D.wall.map(([n, r, c]) => li(esc(n), r + '%', fmt(c) + ' msgs')).join('');
+$('#debates').innerHTML = D.debates.map(([a, b, c]) => li(`${esc(a)} 🥊 ${esc(b)}`, c + ' rounds')).join('');
+$('#ratio').innerHTML = D.ratio.map(([d, oa, ot, or, ra, rt, rr]) => li(`${esc(ra)} cooked ${esc(oa)}`, `${rr} vs ${or}`, `“${esc(ot)}” → “${esc(rt)}”`)).join('');
+
+// ---------------- AWARDS ----------------
+const T = {legend: ['Legendary', 'var(--legend)'], epic: ['Epic', 'var(--epic)'], rare: ['Rare', 'var(--rare)'], unc: ['Uncommon', 'var(--uncommon)'], com: ['Common', 'var(--common)']};
+const r = (k) => p => p[k] / p.n;
+const AW = [
+  ['legend', '🗣️', 'Главный яппер', 'Most messages', P, p => p.n, 1, p => fmt(p.n) + ' msgs'],
+  ['legend', '🤬', 'Сапожник года', 'Most swears, total', P, p => p.sw, 1, p => fmt(p.sw)],
+  ['legend', '🔥', 'Never logged off', 'Longest daily streak', P, p => p.streak, 1, p => p.streak + 'd'],
+  ['legend', '🧲', 'Reply magnet', 'Most replies received', P, p => p.repGot, 1, p => fmt(p.repGot)],
+  ['epic', '🌶️', 'Swear density', 'Highest swear rate', elig, r('sw'), 1, p => pct(p.sw, p.n)],
+  ['epic', '🦉', 'Ночной гоблин', 'Most messages 00:00–05:00', elig, r('night'), 1, p => pct(p.night, p.n)],
+  ['epic', '⚡', 'Speedrunner', 'Fastest median reply', elig, p => p.medReply, -1, p => secs(p.medReply)],
+  ['epic', '⭐', 'Crowd pleaser', 'Most reactions per message', elig, p => p.reacts / p.n, 1, p => (p.reacts / p.n).toFixed(2)],
+  ['epic', '📅', 'Everyday hero', 'Most active days', P, p => p.days, 1, p => p.days + ' days'],
+  ['rare', '😇', 'Чистый рот', 'Lowest swear rate', elig, r('sw'), -1, p => pct(p.sw, p.n)],
+  ['rare', '😂', 'Хахакающий', 'Highest laugh rate', elig, r('laugh'), 1, p => pct(p.laugh, p.n)],
+  ['rare', '⭕', 'Король кружочков', 'Most кружочки', P, p => p.ci, 1, p => p.ci],
+  ['rare', '🌅', 'Ранняя пташка', 'Most messages 05:00–09:00', elig, r('morn'), 1, p => pct(p.morn, p.n)],
+  ['rare', '🇰🇿', 'Қазақша спикер', 'Most Kazakh in messages', elig, r('kz'), 1, p => pct(p.kz, p.n)],
+  ['rare', '🚀', 'Newcomer speedrun', 'Messages per day since first message', P.filter(p => p.n >= 100), p => p.n / daysBetween(p.first, G.to), 1, p => (p.n / daysBetween(p.first, G.to)).toFixed(1) + '/day'],
+  ['unc', '🧸', 'Стикерпак', 'Highest sticker rate', elig, r('st'), 1, p => pct(p.st, p.n)],
+  ['unc', '📸', 'Фотограф', 'Most photos', P, p => p.ph, 1, p => p.ph],
+  ['unc', '🎙️', 'Голосовые', 'Most voice notes', P, p => p.vo, 1, p => p.vo],
+  ['unc', '❓', 'Почемучка', 'Highest question rate', elig, r('q'), 1, p => pct(p.q, p.n)],
+  ['unc', '🎤', 'Monologue king', 'Longest single message', P, p => p.longLen, 1, p => fmt(p.longLen) + ' chars'],
+  ['unc', '📝', 'Писатель', 'Longest average message', elig, p => p.avgLen, 1, p => p.avgLen + ' chars'],
+  ['com', '✏️', 'Ctrl+Z addict', 'Highest edit rate', elig, r('ed'), 1, p => pct(p.ed, p.n)],
+  ['com', '📨', 'Пересыльщик', 'Most forwards', P, p => p.fw, 1, p => p.fw],
+  ['com', '🧱', 'Talking to the wall', 'Most messages with no reply or reaction', elig, r('ignored'), 1, p => pct(p.ignored, p.n)],
+  ['com', '🎞️', 'GIF lord', 'Most GIFs', P, p => p.gif, 1, p => p.gif]
+];
+$('#awTitle').textContent = `🏆 ${AW.length} Awards`;
+$('#awards').innerHTML = AW.map(([t, e, title, d, list, f, dir, show], i) => { const w = topList(list, f, dir, 1)[0];
+  return `<button class="award" style="--c:${T[t][1]}" data-aw="${i}"><span class="tier">${T[t][0]}</span><h3>${e} ${esc(title)}</h3><span class="who">${esc(w.name)}</span><p>${esc(d)}: ${esc(show(w))}</p></button>`; }).join('');
+$('#awards').addEventListener('click', e => { const b = e.target.closest('[data-aw]'); if (!b) return;
+  const [t, em, title, d, list, f, dir, show] = AW[b.dataset.aw];
+  $('#awBody').innerHTML = `<div class="head"><div><span class="tier" style="font:700 11px var(--mono);color:${T[t][1]};letter-spacing:1.5px;text-transform:uppercase">${T[t][0]}</span><h2>${em} ${esc(title)}</h2><p class="sub">${esc(d)}</p></div><button class="btn alt" id="awClose">✕ Close</button></div><ol class="list">${topList(list, f, dir).map(p => li(esc(p.name), esc(show(p)))).join('')}</ol>`;
+  $('#awModal').hidden = false; $('#awClose').focus(); $('#awClose').onclick = () => { $('#awModal').hidden = true; b.focus(); }; });
+$('#awModal').addEventListener('click', e => { if (e.target.id === 'awModal') $('#awModal').hidden = true; });
+$('#swTot').innerHTML = topList(P, p => p.sw).map((p, i) => li((['🥇', '🥈', '🥉'][i] || '') + ' ' + esc(p.name), `${fmt(p.sw)} (${pct(p.sw, p.n)})`)).join('');
+$('#swRate').innerHTML = topList(elig, r('sw')).map((p, i) => li((['🥇', '🥈', '🥉'][i] || '') + ' ' + esc(p.name), `${pct(p.sw, p.n)} (${p.sw}/${fmt(p.n)})`)).join('');
+
+// ---------------- COURSES ----------------
+$('#courses').innerHTML = D.courses.map((c, i) => `<div class="stat"><span class="k">#${i + 1} ${esc(c.k)}</span><b>${fmt(c.n)}×</b><p>Brought up most by ${esc(c.who)} (${c.whoN})</p>${c.q ? `<p class="q">“${esc(c.q)}” — ${esc(c.qBy)}</p>` : ''}</div>`).join('');
+hbars('#panic', D.panic.map(c => [c.k, c.n]), 'var(--hot)');
+hbars('#games', D.games.map(c => [c.k, c.n]), 'var(--uncommon)');
+
+// ---------------- MBTI ----------------
+const MBC = {NT: 'var(--epic)', NF: 'var(--uncommon)', SJ: 'var(--rare)', SP: 'var(--legend)'};
+const grp = t => t[1] === 'N' ? (t[2] === 'T' ? 'NT' : 'NF') : (t[3] === 'J' ? 'SJ' : 'SP');
+function drawMbti(f = '') {
+  f = f.trim().toLowerCase();
+  $('#mbti').innerHTML = Object.keys(MB).map(t => { const ps = typed.filter(p => p.mbti === t);
+    return `<div style="--c:${MBC[grp(t)]}"><b>${t}</b> <span class="muted">${MB[t]}</span><small>${ps.length} player${ps.length === 1 ? '' : 's'}</small>${ps.map(p => `<span class="chip" style="${f && p.name.toLowerCase().includes(f) ? 'background:var(--storm);border-color:var(--storm)' : ''}">${esc(p.name)}</span>`).join('') || '<span class="muted" style="font-size:12px">nobody</span>'}</div>`; }).join('');
+}
+drawMbti(); $('#mbtiQ').addEventListener('input', e => drawMbti(e.target.value));
+$('#lurkers').textContent = `👻 Shadow lurkers (under 50 messages, untyped): ${P.filter(p => p.n < 50).map(p => p.name).join(', ')}`;
+
+// ---------------- LORE ----------------
+let qz = {i: -1, ok: 0, n: 0, order: D.quiz.map((_, i) => i).sort(() => Math.random() - .5)};
+function quizNext() {
+  qz.i = (qz.i + 1) % qz.order.length; const [text, who] = D.quiz[qz.order[qz.i]];
+  const others = [...new Set(D.quiz.map(q => q[1]))].filter(x => x !== who).sort(() => Math.random() - .5).slice(0, 3);
+  const opts = [who, ...others].sort(() => Math.random() - .5);
+  $('#qzText').textContent = '“' + text + '”'; $('#qzMsg').textContent = '';
+  $('#qzOpts').innerHTML = opts.map(o => `<button data-o="${o}">${esc(P[o].name)}</button>`).join('');
+  $('#qzOpts').onclick = e => { const b = e.target.closest('[data-o]'); if (!b || $('#qzOpts').dataset.done === '1') return;
+    $('#qzOpts').dataset.done = '1'; qz.n++; const right = +b.dataset.o === who; if (right) qz.ok++;
+    b.classList.add(right ? 'ok' : 'no'); $(`[data-o="${who}"]`).classList.add('ok');
+    $('#qzMsg').textContent = right ? 'Correct. You actually read the chat.' : `Nope, that was ${P[who].name}.`;
+    $('#qzScore').textContent = `Score: ${qz.ok} / ${qz.n}`; };
+  $('#qzOpts').dataset.done = '0';
+}
+$('#qzNext').onclick = quizNext; quizNext();
+$('#titles').innerHTML = D.titles.map(([d, by, t]) => li(`«${esc(t)}»`, dLabel(d), 'by ' + esc(by))).join('');
+$('#deep').innerHTML = D.deep.map(([n, ppl, by, t, d]) => li(`${esc(by)}: “${esc(t)}”`, `${n} msgs`, `${ppl} people • ${dLabel(d)}`)).join('');
+$('#chron').innerHTML = D.chron.map(c => `<div><div class="m">${mLabel(c.m)}<small>${fmt(c.n)} msgs</small></div><div style="min-width:0"><p>MVP <b>${esc(c.top)}</b> (${fmt(c.topN)}) • loudest day ${dLabel(c.peak[0])} (${c.peak[1]}) • swear ${c.sw}%</p>${c.best ? `<p class="q">“${esc(c.best[0])}” — ${esc(c.best[1])}, ${c.best[2]} ❤</p>` : ''}${c.ev.length ? `<ul>${c.ev.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
+
+// ---------------- POLLS ----------------
+$('#pollSub').textContent = `${D.polls.length} polls. Emergency democracy, mostly about where to go and what to drop.`;
+$('#polls').innerHTML = D.polls.slice().reverse().map(p => { const known = p.a.some(a => a[1] != null), max = Math.max(1, ...p.a.map(a => a[1] || 0));
+  return `<div class="stat"><span class="k">${dLabel(p.d)} • ${esc(p.by)} • ${fmt(p.tot)} votes</span><p style="color:var(--fg);font-weight:700;font-size:15px">${esc(p.q)}</p>${p.a.map(([a, v]) => known ? `<div class="hbar" style="--c:var(--rare)"><span title="${esc(a)}">${esc(a)}</span><i style="width:${Math.max(1, 100 * (v || 0) / max)}%"></i><span>${v ?? 0}</span></div>` : `<span class="chip">${esc(a)}</span>`).join('')}${known ? '' : '<p>Results hidden (anonymous or not voted by the exporter)</p>'}</div>`; }).join('');
+$('#fwd').innerHTML = D.fwd.map(([n, c]) => li(esc(n), c + '×')).join('');
+$('#domains').innerHTML = D.domains.map(([n, c]) => li(esc(n), c + '×')).join('');
+$('#pins').innerHTML = D.pins.slice().reverse().map(([d, by, t, pinner]) => li(`“${esc(t)}”`, dLabel(d), `${esc(by)}, pinned by ${esc(pinner)}`)).join('');
+$('#beloved').innerHTML = D.beloved.map(([c, by, t, d]) => li(`“${esc(t)}”`, c + ' ❤', `${esc(by)} • ${dLabel(d)}`)).join('');
+$('#tragic').innerHTML = D.tragic.map(([c, by, t, d, e]) => li(`“${esc(t)}”`, c + ' ' + e, `${esc(by)} • ${dLabel(d)}`)).join('');
+
+// ---------------- DIVE GAME ----------------
+const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[әғқңөұүһі]/g, c => 'агкноуухи'['әғқңөұүһі'.indexOf(c)]).replace(/[^a-zа-я0-9]/g, '');
+const aliases = a => [a, ...a.split(/[()\/&,]| и /), a.split(/\s+/)[0]].map(norm).filter(x => x.length >= 2);
+const PROMPTS = D.game.filter(g => g.a.length >= 3 || g.q.includes('назывался'));
+function depthFor(g, idx) { const n = g.a.length; return n < 2 ? 1000 : Math.round(150 + 850 * idx / (n - 1)); }
+const tierOf = d => d >= 920 ? '💎 Rare' : d >= 750 ? '🦑 Abyss' : d >= 500 ? '🌊 Twilight' : '🦐 Plankton';
+function seeded(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+const today = new Date().toISOString().slice(0, 10);
+let run = null, tick = null;
+function pickPrompts(daily) {
+  const rnd = daily ? seeded([...today].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 233280) : Math.random;
+  return PROMPTS.map(g => [rnd(), g]).sort((a, b) => a[0] - b[0]).slice(0, 7).map(x => x[1]);
+}
+function setDiver(total) { $('#diver').style.top = (22 + 74 * Math.min(1, total / 7000)) + '%'; $('#g-depth').textContent = `DEPTH ${fmt(total)} m`; }
+function startScreen(msg = '') {
+  clearInterval(tick); setDiver(run ? run.total : 0); $('#g-step').textContent = 'PROMPT – / 7';
+  const played = store.get('fk-daily', {})[today];
+  $('#g-box').innerHTML = `<h3>Dive into Фортнайт клуб</h3>${msg}<p class="muted" style="margin:0;font-size:13.5px">Answers come from 35k real messages. Common answers (Даниал, бля, ❤) float at the top; deep cuts sink to 1000 m per prompt.</p>
+    <div class="cta" style="justify-content:flex-start"><button class="btn green" id="g-daily" ${played != null ? 'disabled' : ''}>📅 Daily dive${played != null ? ` (done: ${fmt(played)} m)` : ''}</button><button class="btn alt" id="g-practice">♾️ Practice</button></div>
+    <span class="muted" style="font-size:12px">Daily seed: ${today}</span>`;
+  $('#g-daily').onclick = () => begin(true); $('#g-practice').onclick = () => begin(false);
+}
+function begin(daily) { run = {daily, prompts: pickPrompts(daily), i: 0, total: 0, log: []}; setDiver(0); ask(); }
+function ask() {
+  const g = run.prompts[run.i]; let left = 25;
+  $('#g-step').textContent = `PROMPT ${run.i + 1} / 7`;
+  $('#g-box').innerHTML = `<h3>${esc(g.q)}</h3><div class="timer"><i id="g-t"></i></div><form class="row" id="g-form"><input id="g-in" type="text" autocomplete="off" placeholder="Type an answer…" aria-label="Your answer"><button class="btn">Dive</button></form><div id="g-res"></div>`;
+  const inp = $('#g-in'); inp.focus();
+  clearInterval(tick); tick = setInterval(() => { left -= .1; $('#g-t').style.width = Math.max(0, left / 25 * 100) + '%'; if (left <= 0) answer(g, null); }, 100);
+  $('#g-form').onsubmit = e => { e.preventDefault(); answer(g, inp.value); };
+}
+function answer(g, text) {
+  clearInterval(tick);
+  const t = text == null ? '' : norm(text);
+  let idx = -1;
+  if (t.length >= 2) idx = g.a.findIndex(([a]) => aliases(a).some(al => al === t || (t.length >= 4 && (al.startsWith(t) || (t.startsWith(al) && al.length >= 4)))));
+  const d = idx < 0 ? 0 : depthFor(g, idx);
+  run.total += d; run.log.push(d); setDiver(run.total);
+  const best = g.a.slice(0, 3).map(a => a[0]).join(', '), deep = g.a.at(-1)[0];
+  $('#g-res').innerHTML = idx < 0
+    ? `<p class="res bad"><b>${text == null ? 'Time is up.' : 'Not in the chat.'}</b> Top answers: ${esc(best)}. Deepest: ${esc(deep)}.</p>`
+    : `<p class="res"><b>+${d} m ${tierOf(d)}</b> «${esc(g.a[idx][0])}» said ${fmt(g.a[idx][1])}× (rank ${idx + 1} of ${g.a.length}). Deepest: ${esc(deep)}.</p>`;
+  $('#g-form').querySelector('input').disabled = true;
+  const btn = $('#g-form').querySelector('button'); btn.textContent = run.i < 6 ? 'Next →' : 'Finish'; btn.type = 'button';
+  btn.onclick = () => { run.i++; run.i < 7 ? ask() : finish(); }; btn.focus();
+}
+function finish() {
+  const board = store.get('fk-board', []);
+  board.push({m: run.total, d: today, k: run.daily ? 'Daily' : 'Practice'}); board.sort((a, b) => b.m - a.m); store.set('fk-board', board.slice(0, 10));
+  if (run.daily) { const dl = store.get('fk-daily', {}); dl[today] = run.total; store.set('fk-daily', dl); }
+  drawBoard();
+  const code = `FKDIVE::${today}::${run.total}m::${run.log.map(x => x ? '🟦' : '⬛').join('')}`;
+  startScreen(`<p class="res"><b>Surfaced from ${fmt(run.total)} m.</b> ${tierOf(run.total / 7)} average.</p><p class="muted" style="margin:0;font-size:13px">Share it: <code id="g-code">${esc(code)}</code> <button class="btn alt" style="padding:4px 10px" id="g-copy">Copy</button></p>`);
+  $('#g-copy').onclick = () => navigator.clipboard?.writeText(code).then(() => $('#g-copy').textContent = 'Copied', () => getSelection().selectAllChildren($('#g-code')));
+}
+function drawBoard() { const b = store.get('fk-board', []);
+  $('#g-board').innerHTML = b.length ? b.map(x => li(`${fmt(x.m)} m`, esc(x.k), dLabel(x.d))).join('') : '<li><span>No dives yet. Your best runs show up here.</span><span></span></li>'; }
+drawBoard(); startScreen();
+
+// ---------------- STORY ----------------
+const sw = k => { const i = G.months.indexOf(k); return 100 * G.swMonth[i][0] / G.swMonth[i][1]; };
+const sailor = topList(elig, r('sw'), 1, 1)[0], night = topList(P, p => p.night, 1, 1)[0], clean = topList(elig, r('sw'), -1, 1)[0], fast = topList(elig, p => p.medReply, -1, 1)[0];
+const zm = D.polls.find(p => p.tot > 100);
+const S = [
+  {k: 'Season recap', big: fmt(G.total), txt: `messages in ${daysBetween(G.from_, G.to)} days. ${P.length} players dropped in. The chat was alive on ${G.activeDays} of those days.`, g: 'linear-gradient(150deg,#6d28d9,#1e1b4b)'},
+  {k: 'Identity crisis', big: `${D.titles.length} names`, txt: `The chat was renamed ${D.titles.length} times, including «${D.titles[1][2]}» and «${D.titles[3][2]}».`, q: D.titles.map(t => t[2]).join(' → '), g: 'linear-gradient(150deg,#0e7490,#082f49)'},
+  {k: 'The yapper', big: P[0].name, txt: `${fmt(P[0].n)} messages, ${pct(P[0].n, G.total)} of the whole chat. Then ${P[1].name} (${fmt(P[1].n)}) and ${P[2].name} (${fmt(P[2].n)}).`, g: 'linear-gradient(150deg,#b45309,#451a03)'},
+  {k: 'Swearflation', big: `${sw(G.months[0]).toFixed(1)}% → ${sw(G.months.at(-1)).toFixed(1)}%`, txt: `Share of messages with a swear, first month vs this month. «${G.sww[0][0]}» alone: ${fmt(G.sww[0][1])} times. 2027 forecast: ${D.forecast.sw}%.`, g: 'linear-gradient(150deg,#be123c,#3f0d1a)'},
+  {k: 'The great silence', big: `${gapD} days`, txt: `Nobody said a word from ${dLabel(D.gap.a[0])} to ${dLabel(D.gap.b[0])}. Then Fall '26 dropped ${fmt(D.sem.at(-1).n)} messages.`, g: 'linear-gradient(150deg,#0f766e,#042f2e)'},
+  {k: 'Busiest day ever', big: fmt(G.busiest[0][1]), txt: `messages on ${dLabel(G.busiest[0][0])}. MVP: ${G.busiest[0][2]}.`, g: 'linear-gradient(150deg,#1d4ed8,#0b1437)'},
+  {k: 'Firefight', big: `${D.fire.n}/min`, txt: `${D.fire.at}: the fastest minute in chat history. ${D.fire.who[0][0]} fired ${D.fire.who[0][1]} of them.`, g: 'linear-gradient(150deg,#c2410c,#2a0e03)'},
+  {k: 'Rent free', big: D.gags[0].k, txt: `Mentioned ${fmt(D.gags[0].n)} times. ${D.gags[1].k} (${D.gags[1].n}) and ${D.gags[2].k} (${D.gags[2].n}) right behind. Top fan: ${D.gags[0].who}.`, q: D.gags[0].q ? `“${D.gags[0].q}” — ${D.gags[0].qBy}` : '', g: 'linear-gradient(150deg,#4d7c0f,#1a2e05)'},
+  {k: 'Калк', big: `${fmt(D.courses[0].n)}×`, txt: `${D.courses[0].k} is the most discussed course. ${D.courses[1].k}: ${D.courses[1].n}. Someone even pinned the definition.`, q: '“Калк это сленг для калькулятора”', g: 'linear-gradient(150deg,#0369a1,#0c1a33)'},
+  {k: 'Night shift', big: fmt(G.hours.slice(0, 5).reduce((a, b) => a + b, 0)), txt: `messages sent between midnight and 5 AM. ${night.name} posted ${night.night} of them.`, g: 'linear-gradient(150deg,#4c1d95,#0b0820)'},
+  {k: 'Сапожник года', big: pct(sailor.sw, sailor.n), txt: `of ${sailor.name}'s messages contain a swear. Meanwhile ${clean.name} sent ${fmt(clean.n)} messages with ${clean.sw || 'zero'} swears.`, g: 'linear-gradient(150deg,#9f1239,#1c0610)'},
+  {k: 'Speedrunner', big: secs(fast.medReply), txt: `${fast.name}'s median reply time. Blink and you missed it.`, g: 'linear-gradient(150deg,#0891b2,#06202a)'},
+  {k: 'So close', big: '14 / 20', txt: 'Даниал asked for 20 likes. The chat delivered 14. Still the most-reacted message of the season.', q: '“Если это сообщение набирает 20 лайков” — Даниал', g: 'linear-gradient(150deg,#a16207,#2a1503)'},
+  zm && {k: 'Democracy', big: `${fmt(zm.tot)} votes`, txt: `The biggest poll ever: «${zm.q}» by ${zm.by}. Everything else got about 6.`, g: 'linear-gradient(150deg,#15803d,#052e16)'},
+  {k: 'Origin story', big: 'форнайт клуб?', txt: `Someone saw this chat on Кана's phone and asked the real question. Fortnite itself came up ${D.games.find(g => g.k === 'Фортнайт')?.n || 0} times in ${fmt(G.total)} messages.`, q: '“у меня челики когда видели эту группу спрашивали «у нас че форнайт клуб есть?»” — Кана', g: 'linear-gradient(150deg,#7c3aed,#0d0b1a)'},
+  {k: 'GG', big: 'Victory royale?', txt: `${WD[peak(G.wd)]} is the loudest day, ${peak(G.hours)}:00 the loudest hour. Open My Wrapped for your card, or dive the Фортнайт Dive.`, g: 'linear-gradient(150deg,#ca8a04,#4c1d95)'}
+].filter(Boolean);
+let si = 0, timer = null, paused = false;
+$('#prog').innerHTML = S.map(() => '<i><b></b></i>').join('');
+function show(i) {
+  si = Math.max(0, Math.min(S.length - 1, i)); const s = S[si];
+  [...$('#prog').children].forEach((el, j) => { el.className = j < si ? 'done' : ''; });
+  const on = $('#prog').children[si]; void on.offsetWidth; on.className = 'on';
+  $('#slide').innerHTML = `<div class="slide" style="--g:${s.g}"><div class="k">${String(si + 1).padStart(2, '0')} / ${esc(s.k)}</div><div><div class="big">${esc(s.big)}</div><div class="txt">${esc(s.txt)}</div></div>${s.q ? `<div class="sq">${esc(s.q)}</div>` : '<div></div>'}</div>`;
+  clearTimeout(timer); if (!paused) timer = setTimeout(() => si < S.length - 1 && show(si + 1), 6000);
+}
+const story = $('#story');
+function openStory() { story.hidden = false; paused = false; story.classList.remove('paused'); $('#pause').textContent = '❚❚ Pause'; show(0); $('#next').focus(); }
+function closeStory() { story.hidden = true; clearTimeout(timer); }
+$('#play').onclick = openStory; $('#close').onclick = closeStory;
+$('#next').onclick = () => si < S.length - 1 ? show(si + 1) : closeStory();
+$('#prev').onclick = () => show(si - 1);
+$('#pause').onclick = () => { paused = !paused; story.classList.toggle('paused', paused); $('#pause').textContent = paused ? '▶ Play' : '❚❚ Pause'; paused ? clearTimeout(timer) : show(si); };
+document.addEventListener('keydown', e => {
+  if (!$('#awModal').hidden && e.key === 'Escape') { $('#awModal').hidden = true; return; }
+  if (story.hidden) return;
+  if (e.key === 'Escape') closeStory(); if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') show(si - 1);
+});
+
+go(location.hash.slice(1) || 'dive');
+</script>
+</body>
+</html>
