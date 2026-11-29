@@ -12,6 +12,8 @@ CFG = json.load(open(cfg_path, encoding='utf-8'))
 WA = CFG.get('kind') == 'whatsapp'
 D = json.load(open(src))
 U = D['users']
+for x in U.values():  # optional display-name overrides from the chat config
+    x[0] = CFG.get('names', {}).get(x[0], x[0])
 ALL = sorted(D['msgs'], key=lambda m: m['id'])
 R = [m for m in ALL if not m['a']]
 byid = {m['id']: m for m in ALL}
@@ -154,9 +156,9 @@ for name, a, b in SEMS:
                           night=round(100 * sum(hr(m['d']) < 5 for m in xs) / len(xs), 1), laugh=round(100 * sum(bool(LAUGH.search(m['t'])) for m in xs) / len(xs), 1),
                           top=nm(collections.Counter(m['u'] for m in xs).most_common(1)[0][0])))
 
-per_min = collections.Counter(m['d'] // 60 for m in R)
+per_min = collections.Counter(m['d'] // 60 for m in R if m['t'] and not m['md'])  # typed messages only, not photo dumps
 fm, fc = per_min.most_common(1)[0]
-fire_top = collections.Counter(nm(m['u']) for m in R if m['d'] // 60 == fm).most_common(3)
+fire_top = collections.Counter(nm(m['u']) for m in R if m['d'] // 60 == fm and m['t'] and not m['md']).most_common(3)
 gap = max(((b['d'] - a['d'], a, b) for a, b in zip(R, R[1:])), key=lambda x: x[0])
 edits = [(m['e'] - m['d'], m) for m in R if m['e'] and m['e'] > m['d'] + 1 and has_text(m)]  # WhatsApp has no edit times
 eg, em = max(edits, key=lambda x: x[0]) if edits else (0, None)

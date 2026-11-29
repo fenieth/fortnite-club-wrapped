@@ -1,0 +1,14 @@
+{
+  "kind": "whatsapp",
+  "key": "ms",
+  "title": "Меха сквад и компания",
+  "prompt": "~/меха-сквад $ ./wrapped --fall-26",
+  "game": "Меха Dive",
+  "gamesSub": "Engineers, apparently, do not have time for games",
+  "gags": {"джиги": "джиги", "Мирас": "мирас", "Жаник": "жаник", "Асан": "\\bасан\\b|асана\\b|асану\\b", "Алиба": "алиба", "тчала": "тчала|чалит|чалил", "чеза": "чеза", "халас": "халас", "лайба": "лайб", "QR / аттенданс": "кьюар|\\bqr\\b|аттенданс|attendance", "Гемини": "гемини|gemini", "тарих": "тарих", "кофе": "кофе", "сесе": "\\bсесе", "Тубиан Наунсед": "тубиан"},
+  "slides": [
+    {"k": "Самый задрот", "big": "5 / 5", "txt": "Every single vote went to Жанибек. Unanimous. Nobody else got even one.", "g": "linear-gradient(150deg,#0369a1,#0c1a33)"},
+    {"k": "Кто самый красивый", "big": "Алибек.", "txt": "The poll had two options: «Алибек» and «Алибек.». The one with the full stop won 2–1. Democracy at work.", "g": "linear-gradient(150deg,#db2777,#3b0a24)"},
+    {"k": "Тестостерон", "big": "Жан × 7", "txt": "«У кого больше всех тестостерона?» Жан took 7 votes. He also won «Leader of the group» and «Кто с виду милашка, но в душе конченный».", "g": "linear-gradient(150deg,#b91c1c,#2a0606)"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "telegram",
+  "key": "fk",
+  "title": "Фортнайт клуб в НУ",
+  "prompt": "~/фортнайт-клуб $ ./wrapped --season 2025-26",
+  "game": "Фортнайт Dive",
+  "gamesSub": "For a Fortnite club, Fortnite barely comes up",
+  "slides": [
+    {"k": "So close", "big": "14 / 20", "txt": "Даниал asked for 20 likes. The chat delivered 14. Still the most-reacted message of the season.", "q": "“Если это сообщение набирает 20 лайков” — Даниал", "g": "linear-gradient(150deg,#a16207,#2a1503)"},
+    {"k": "Pinned forever", "big": "калк", "txt": "Two separate pins in one day just to define a word. Academic rigour.", "q": "“Калк это сленг для калькулятора” — Algae, pinned", "g": "linear-gradient(150deg,#0369a1,#0c1a33)"},
+    {"k": "Origin story", "big": "форнайт клуб?", "txt": "Someone saw this chat on Кана's phone and asked the real question.", "q": "“у меня челики когда видели эту группу спрашивали «у нас че форнайт клуб есть?»” — Кана", "g": "linear-gradient(150deg,#7c3aed,#0d0b1a)"}
+  ]
+}
