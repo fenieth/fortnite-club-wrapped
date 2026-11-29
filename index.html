@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Фортнайт клуб Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column of "drops" — hero, story launcher, personal card, charts, leaderboard, loot-rarity awards. Single dark storm look on purpose. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0b1a;
+  --panel: #171431;
+  --panel-2: #1f1b40;
+  --line: #2e2960;
+  --fg: #ece9ff;
+  --muted: #a49ec9;
+  --storm: #8b5cf6;
+  --storm-2: #c084fc;
+  --uncommon: #4ade80;
+  --rare: #38bdf8;
+  --epic: #c084fc;
+  --legend: #fbbf24;
+  --common: #9ca3af;
+  --hot: #f43f5e;
+  --display: "Lilita One", "Arial Black", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  background-image: radial-gradient(1200px 600px at 50% -200px, #2a1a5e 0%, transparent 70%); background-repeat: no-repeat }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .5px; margin: 0; text-wrap: balance }
+.mono { font-family: var(--mono) }
+.num { font-variant-numeric: tabular-nums }
+
+/* hero */
+.hero { text-align: center; display: grid; gap: 14px; justify-items: center; padding-top: 8px }
+.prompt { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--panel) }
+.hero h1 { font-size: clamp(40px, 9vw, 84px); line-height: .95; background: linear-gradient(180deg, #fff 30%, var(--storm-2)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 0 transparent }
+.hero h1 small { display: block; font-size: .42em; color: var(--legend); -webkit-text-fill-color: var(--legend); margin-top: 8px }
+.meta { color: var(--muted); font-size: 14px }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center }
+.btn { font: 600 15px var(--body); border: 0; border-radius: 12px; padding: 12px 20px; cursor: pointer; color: #1a1033; background: var(--legend); box-shadow: 0 4px 0 #a16207 }
+.btn.alt { background: var(--panel-2); color: var(--fg); box-shadow: 0 4px 0 #0a0818; border: 1px solid var(--line) }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a0818 }
+.btn:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--storm-2); outline-offset: 2px }
+
+section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 18px; min-width: 0 }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap }
+.head h2 { font-size: 28px }
+.head p { margin: 2px 0 0; color: var(--muted); font-size: 14px }
+
+/* big numbers */
+.bign { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+.bign div { background: var(--panel-2); border-radius: 14px; padding: 14px 16px }
+.bign b { display: block; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.1 }
+.bign span { color: var(--muted); font-size: 13px }
+
+/* my wrapped */
+.pick { display: flex; gap: 10px; flex-wrap: wrap }
+.pick input, .pick select { font: 500 15px var(--body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 0 }
+.pick input { width: 180px } .pick select { width: 240px }
+.card { border-radius: 20px; padding: 24px; display: grid; gap: 16px; border: 1px solid var(--line);
+  background: linear-gradient(140deg, #13324a 0%, #1a1440 45%, #3b1263 100%) }
+.card-top { display: flex; justify-content: space-between; gap: 16px; align-items: start }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; color: var(--uncommon); text-transform: uppercase }
+.card h3 { font-size: clamp(30px, 6vw, 44px); line-height: 1.05; margin: 4px 0 8px; overflow-wrap: anywhere }
+.tag { display: inline-block; font-family: var(--mono); font-size: 13px; border: 1px solid #ffffff33; border-radius: 8px; padding: 4px 10px; background: #00000033 }
+.total { text-align: right }
+.total b { font-family: var(--display); font-weight: 400; font-size: 52px; color: var(--uncommon); line-height: 1; display: block }
+.total span { color: var(--muted) }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
+.tiles div { background: #0000004d; border-radius: 12px; padding: 12px; text-align: center }
+.tiles b { font-family: var(--mono); font-size: 22px; display: block }
+.tiles span { color: var(--muted); font-size: 12.5px }
+.clock { background: #0000004d; border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px }
+.clock .row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted) }
+.bars { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 70px }
+.bars i { display: block; background: #ffffff2e; border-radius: 3px 3px 0 0; min-height: 3px }
+.bars i.n { background: var(--storm) } .bars i.pk { background: var(--uncommon) }
+.hrs { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; font: 10px var(--mono); color: var(--muted); text-align: center }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.duo > div { background: #0000004d; border-radius: 12px; padding: 12px 14px; font-size: 14px; min-width: 0; overflow-wrap: anywhere }
+.duo b { color: var(--fg) }
+.quote { font-style: italic; color: var(--muted) }
+
+/* charts */
+.chart { display: grid; gap: 6px; min-width: 0 }
+.chart h3 { font-family: var(--body); font-weight: 600; font-size: 15px }
+.chart .sub { color: var(--muted); font-size: 13px; margin: -4px 0 4px }
+.vbars { display: flex; align-items: end; gap: 4px; height: 160px; border-bottom: 1px solid var(--line) }
+.vbars div { flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; height: 100%; min-width: 0 }
+.vbars i { width: 100%; background: var(--storm); border-radius: 4px 4px 0 0; display: block }
+.vbars em { font: normal 10px var(--mono); color: var(--muted); margin-bottom: 2px; white-space: nowrap }
+.xl { display: flex; gap: 4px; font: 10px var(--mono); color: var(--muted) }
+.xl span { flex: 1; text-align: center; min-width: 0; overflow: hidden; white-space: nowrap }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+.hbar { display: grid; grid-template-columns: 90px 1fr 54px; gap: 8px; align-items: center; font-size: 13px }
+.hbar i { display: block; height: 14px; border-radius: 4px; background: var(--hot) }
+.hbar span:last-child { font-family: var(--mono); text-align: right; color: var(--muted) }
+
+/* leaderboard */
+.tablewrap { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums }
+th { text-align: left; font: 600 11px var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap }
+td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap }
+td.r, th.r { text-align: right }
+tr { cursor: pointer } tr:hover td { background: #ffffff08 }
+.share { display: inline-block; height: 8px; border-radius: 4px; background: var(--storm); vertical-align: middle; margin-right: 6px }
+
+/* awards */
+.awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+.award { border-radius: 14px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line); border-top: 4px solid var(--c); display: grid; gap: 4px; align-content: start }
+.award .tier { font: 700 10px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--c) }
+.award h3 { font-size: 20px }
+.award .who { font-weight: 700 }
+.award p { margin: 0; color: var(--muted); font-size: 13.5px }
+
+/* story */
+.story { position: fixed; inset: 0; background: #05040cee; z-index: 50; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+.story-in { width: min(560px, 100%); display: grid; gap: 14px }
+.prog { display: flex; gap: 4px } .prog i { flex: 1; height: 4px; border-radius: 2px; background: #ffffff33; overflow: hidden; display: block }
+.prog i b { display: block; height: 100%; width: 0; background: #fff }
+.prog i.done b { width: 100% }
+.slide { border-radius: 22px; padding: 32px 28px; min-height: 440px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; background: var(--g) }
+.slide .k { font: 700 13px var(--mono); letter-spacing: 2.5px; text-transform: uppercase; opacity: .85 }
+.slide .big { font-family: var(--display); font-size: clamp(48px, 13vw, 84px); line-height: .95; align-self: end }
+.slide .txt { font-size: 17px; line-height: 1.45; margin-top: 12px }
+.slide .q { border: 1px solid #ffffff40; border-radius: 14px; padding: 12px 16px; font-style: italic; font-size: 15px; background: #00000026 }
+.nav { display: flex; justify-content: space-between; gap: 8px }
+.nav .btn { padding: 10px 16px }
+@keyframes fill { from { width: 0 } to { width: 100% } }
+.prog i.on b { animation: fill 6s linear forwards }
+.paused .prog i.on b { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .prog i.on b { animation: none; width: 100% } .btn:active { transform: none } }
+
+@media (max-width: 760px) {
+  .bign, .tiles { grid-template-columns: 1fr 1fr }
+  .grid2, .duo { grid-template-columns: 1fr }
+  .awards { grid-template-columns: 1fr 1fr }
+  .card-top { flex-direction: column } .total { text-align: left }
+  .pick input, .pick select { flex: 1 1 140px; width: auto }
+}
+@media (max-width: 460px) { .awards { grid-template-columns: 1fr } section.panel, .card { padding: 16px } .vbars em { display: none } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="prompt">~/фортнайт-клуб $ ./wrapped --season 2025-26</span>
+    <h1>Фортнайт клуб в НУ<small>WRAPPED</small></h1>
+    <div class="meta num" id="meta"></div>
+    <div class="cta">
+      <button class="btn" id="play">▶ Story mode</button>
+      <button class="btn alt" id="jump">🪪 My Wrapped</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="bign num" id="bign"></div>
+  </section>
+
+  <section class="panel" id="mine">
+    <div class="head">
+      <div><h2>My Wrapped</h2><p>Pick any of the 24 players who ever typed in the chat</p></div>
+      <div class="pick">
+        <input id="q" type="search" placeholder="Search a name" autocomplete="off" aria-label="Search a name">
+        <select id="who" aria-label="Player"></select>
+      </div>
+    </div>
+    <div class="card" id="card"></div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><div><h2>The season in charts</h2><p>All times are Astana time (UTC+5)</p></div></div>
+    <div class="chart">
+      <h3>Messages per month</h3>
+      <p class="sub">A dead summer, then September 2026 hit like a storm surge</p>
+      <div class="vbars" id="months"></div><div class="xl" id="monthsX"></div>
+    </div>
+    <div class="chart">
+      <h3>Swearflation: share of messages with a swear</h3>
+      <p class="sub">Months with fewer than 100 messages are skipped</p>
+      <div class="vbars" id="swear"></div><div class="xl" id="swearX"></div>
+    </div>
+    <div class="grid2">
+      <div class="chart">
+        <h3>Hour of day</h3>
+        <div class="vbars" id="hours" style="height:120px"></div><div class="xl" id="hoursX"></div>
+      </div>
+      <div class="chart">
+        <h3>Day of week</h3>
+        <div class="vbars" id="wd" style="height:120px"></div><div class="xl" id="wdX"></div>
+      </div>
+    </div>
+    <div class="chart">
+      <h3>Most used swears</h3>
+      <div id="sww" style="display:grid;gap:6px"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><div><h2>Leaderboard</h2><p>Tap a row to open that player's card</p></div></div>
+    <div class="tablewrap"><table id="lb"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><div><h2>Season awards</h2><p>Rate awards need at least 200 messages to qualify</p></div></div>
+    <div class="awards" id="awards"></div>
+  </section>
+</div>
+
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Story mode">
+  <div class="story-in">
+    <div class="prog" id="prog"></div>
+    <div id="slide"></div>
+    <div class="nav">
+      <button class="btn alt" id="prev">← Prev</button>
+      <button class="btn alt" id="pause">❚❚ Pause</button>
+      <button class="btn alt" id="close">✕ Close</button>
+      <button class="btn" id="next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Pulled from Telegram on 2026-11-29: all 35,549 messages of "Фортнайт клуб в НУ часть 3" (service messages excluded).
+const G = {"total":35498,"from":"2025-08-05","to":"2026-11-29","sww":[["бля",1247],["пиздец",186],["сука",149],["ебать",145],["нахуй",134],["хуйня",112],["еба",110],["бляяя",109]],"topDays":[["2026-11-28",854],["2026-11-27",820],["2026-09-30",725],["2026-10-20",706],["2026-11-20",587]],"gap":[33,"2026-06-07","2026-07-09"],"swMonth":{"2025-08":[107,1980],"2025-09":[182,2808],"2025-10":[91,2186],"2025-11":[121,2154],"2025-12":[38,601],"2026-01":[90,1157],"2026-02":[142,1993],"2026-03":[28,875],"2026-04":[88,1311],"2026-05":[17,210],"2026-06":[0,14],"2026-07":[11,94],"2026-08":[150,1734],"2026-09":[765,6453],"2026-10":[544,5156],"2026-11":[939,6772]},"hours":[1303,739,344,219,19,52,42,65,319,733,1734,2344,2019,2962,2767,2573,2441,2249,2418,2389,2189,2073,2156,1349],"wd":[2574,5609,5081,5529,5502,7256,3947],"bdTop":[["Algae",269],["Даниал",180],["Диас",91]],"totSw":3313,"laughs":1874,"longestHa":[44,"27","АХХХАХХАХХАХХАХХАХХАХАХХАХХАХХХАХХАХХАХХАХХА"],"activeDays":360,"media":{"sticker":1155,"photo":1101,"circle":399,"voice":46,"gif":31,"poll":11,"dice":10},"edited":2222,"replies":8650,"react":[["❤",1344],["🐳",123],["💅",88],["💘",78],["🤣",65],["🔥",63]],"titles":7,"stickers":[["🌟",147],["🫥",55],["😭",40]]};
+const P = [
+{"name":"Даниал","user":"","n":7149,"h":[118,32,19,12,0,0,0,27,138,186,479,595,468,720,406,561,509,511,449,444,491,369,317,298],"days":279,"streak":33,"avgLen":16,"q":393,"sw":611,"night":181,"st":353,"ci":88,"vo":0,"ph":123,"laugh":186,"ed":366,"reacts":358,"repGot":1222,"medReply":38,"buddies":[["Заңғар рфмш",417],["selan",303],["Algae",206]],"long":"110 тысяч тенге в год: в НУ собираются ввести обязательный студенческий взнос со следующего семестра","longLen":1394,"first":"2025-08-15","last":"2026-11-29","sig":["apnup","вымя","zangarm"],"stk":"🌟"},
+{"name":"selan","user":"","n":5687,"h":[338,188,44,37,10,14,22,19,44,124,211,318,233,396,334,382,423,349,297,393,343,390,485,293],"days":290,"streak":20,"avgLen":20,"q":226,"sw":952,"night":617,"st":87,"ci":45,"vo":4,"ph":255,"laugh":336,"ed":336,"reacts":344,"repGot":1225,"medReply":36,"buddies":[["Заңғар рфмш",315],["Даниал",245],["Кана",167]],"long":"NU FEMBOY SOCIETY: RECRUITMENT IS OPEN!","longLen":653,"first":"2025-08-05","last":"2026-11-29","sig":["типа","схуяли","щинамы"],"stk":"🫥"},
+{"name":"Заңғар рфмш","user":"","n":5132,"h":[195,150,72,17,4,15,17,7,30,93,218,311,284,383,470,450,372,358,377,356,309,273,236,135],"days":298,"streak":26,"avgLen":30,"q":279,"sw":248,"night":438,"st":109,"ci":139,"vo":13,"ph":247,"laugh":130,"ed":557,"reacts":406,"repGot":1507,"medReply":33,"buddies":[["selan",190],["Даниал",152],["Кана",119]],"long":"Dear students, As I was quite disappointed by the quiz #3 results from CS/Robotics students…","longLen":4045,"first":"2025-08-05","last":"2026-11-29","sig":["games","game","daily"],"stk":"🖼"},
+{"name":"Кана","user":"","n":3830,"h":[178,101,89,40,3,4,0,2,40,64,236,205,194,371,349,242,282,270,285,217,176,165,220,97],"days":257,"streak":21,"avgLen":17,"q":140,"sw":251,"night":411,"st":76,"ci":40,"vo":5,"ph":98,"laugh":183,"ed":198,"reacts":226,"repGot":931,"medReply":30,"buddies":[["Заңғар рфмш",169],["selan",160],["Ахмет Алмас",122]],"long":"We need your support! Vote NU BADMINTON CLUB for Best Sport Contribution of the Year","longLen":814,"first":"2025-08-15","last":"2026-11-29","sig":["хахахахахахах","хахахахахахх","кароч"],"stk":"🤪"},
+{"name":"Algae","user":"","n":3505,"h":[137,59,15,26,0,3,1,4,6,2,127,240,270,255,346,298,262,270,266,315,238,136,141,88],"days":79,"streak":13,"avgLen":18,"q":120,"sw":370,"night":237,"st":5,"ci":10,"vo":2,"ph":88,"laugh":403,"ed":162,"reacts":179,"repGot":696,"medReply":37,"buddies":[["Даниал",253],["selan",180],["Кана",167]],"long":"и его высота стоит 2$ per unit length, ширина это 1$ per unit length. find coordinates of poibt P…","longLen":139,"first":"2026-08-28","last":"2026-11-29","sig":["хахахахаха","натуре","баляяя"],"stk":"👋"},
+{"name":"nurbol","user":"","n":2630,"h":[113,32,16,30,0,0,2,0,1,45,97,176,166,190,240,157,79,89,273,218,237,183,165,121],"days":83,"streak":14,"avgLen":21,"q":131,"sw":528,"night":191,"st":69,"ci":1,"vo":16,"ph":49,"laugh":102,"ed":156,"reacts":187,"repGot":566,"medReply":122,"buddies":[["Заңғар рфмш",93],["Даниал",86],["selan",53]],"long":"Поступление в НУ: изменения этого года","longLen":2099,"first":"2026-08-28","last":"2026-11-29","sig":["қанат","бірақ","маған"],"stk":"😭"},
+{"name":"Ахмет Алмас","user":"","n":2495,"h":[84,48,47,9,0,0,0,2,8,76,159,164,127,303,307,129,154,119,179,174,138,99,95,74],"days":189,"streak":16,"avgLen":15,"q":49,"sw":129,"night":188,"st":74,"ci":3,"vo":1,"ph":89,"laugh":378,"ed":123,"reacts":142,"repGot":645,"medReply":27,"buddies":[["Заңғар рфмш",179],["Кана",159],["Даниал",143]],"long":"Mic check, mic check... is anyone listening? ART REVOLUTION IS RECRUITING!","longLen":774,"first":"2025-09-09","last":"2026-11-28","sig":["хахаха","хахааха","паидее"],"stk":"🍿"},
+{"name":"Алих","user":"","n":1258,"h":[35,40,1,0,0,0,0,0,7,67,27,53,43,113,97,83,85,32,72,102,58,140,162,41],"days":137,"streak":6,"avgLen":17,"q":68,"sw":80,"night":76,"st":131,"ci":11,"vo":4,"ph":48,"laugh":64,"ed":61,"reacts":74,"repGot":209,"medReply":141,"buddies":[["selan",51],["Заңғар рфмш",32],["Ахмет Алмас",30]],"long":"Hello everyone! We’re excited to announce that the NU Football League is back","longLen":1022,"first":"2025-08-10","last":"2026-11-28","sig":["season","nufl","draft"],"stk":"🌟"},
+{"name":"arnur","user":"","n":946,"h":[12,16,11,13,2,9,0,0,0,14,25,105,85,49,84,76,70,61,32,61,59,50,60,52],"days":175,"streak":13,"avgLen":22,"q":63,"sw":0,"night":54,"st":90,"ci":11,"vo":0,"ph":23,"laugh":64,"ed":54,"reacts":37,"repGot":345,"medReply":323,"buddies":[["Даниал",67],["selan",55],["Заңғар рфмш",50]],"long":"Охаешечки даттебаешечки!! это снова я, ваша любимая симуля лоли тян…","longLen":3570,"first":"2025-08-05","last":"2026-11-29","sig":["незнаю","кушать","поидее"],"stk":"🌟"},
+{"name":"sanzhar_mn","user":"","n":786,"h":[39,20,3,3,0,1,0,0,7,14,44,42,67,49,19,51,108,38,33,27,35,77,61,48],"days":129,"streak":8,"avgLen":15,"q":34,"sw":12,"night":65,"st":91,"ci":11,"vo":0,"ph":11,"laugh":56,"ed":51,"reacts":54,"repGot":124,"medReply":269,"buddies":[["selan",32],["Даниал",31],["Заңғар рфмш",19]],"long":"🏆✨ WE ARE NOMINATED FOR NU AWARDS 2026 ✨🎻","longLen":887,"first":"2025-08-10","last":"2026-09-10","sig":["галым","ресерча","galym"],"stk":"🖼"},
+{"name":"Диас","user":"","n":502,"h":[25,14,7,0,0,0,0,0,1,0,26,14,13,39,3,35,18,80,20,34,54,62,7,50],"days":12,"streak":7,"avgLen":19,"q":44,"sw":72,"night":46,"st":8,"ci":1,"vo":0,"ph":18,"laugh":31,"ed":30,"reacts":31,"repGot":176,"medReply":15,"buddies":[["Algae",54],["selan",34],["Даниал",26]],"long":"To change the Total Editing Time stored inside a .docx file, edit the TotalTime value…","longLen":124,"first":"2026-11-17","last":"2026-11-29","sig":["терминал","чтоли","ахахахах"],"stk":"🫥"},
+{"name":"27","user":"","n":291,"h":[3,9,2,0,0,5,0,3,2,12,23,40,13,20,11,13,12,33,12,16,12,19,26,5],"days":81,"streak":9,"avgLen":16,"q":20,"sw":5,"night":14,"st":9,"ci":20,"vo":1,"ph":17,"laugh":12,"ed":35,"reacts":39,"repGot":86,"medReply":64,"buddies":[["Даниал",19],["Заңғар рфмш",11],["selan",8]],"long":"можешь попробовать пароль который в начале самом скидывали когда ток аккаунты раздавали","longLen":87,"first":"2025-10-20","last":"2026-11-26","sig":["салам","сегодня","сколько"],"stk":"🥹"},
+{"name":"almir","user":"","n":257,"h":[0,0,0,28,0,0,0,0,3,5,18,26,8,15,19,32,8,3,49,2,8,23,8,2],"days":42,"streak":4,"avgLen":14,"q":13,"sw":4,"night":28,"st":13,"ci":10,"vo":0,"ph":5,"laugh":10,"ed":14,"reacts":13,"repGot":64,"medReply":32,"buddies":[["Даниал",14],["Заңғар рфмш",8],["Кана",6]],"long":"Предсказание для @sdyytw: Переедешь жить в Воронеж. Там и помрёшь.","longLen":67,"first":"2025-08-10","last":"2026-11-28","sig":["кайф","типо","если"],"stk":"🫥"},
+{"name":"Zhanik","user":"","n":223,"h":[6,2,0,3,0,0,0,1,8,10,8,6,20,14,10,7,28,2,6,9,3,25,44,11],"days":49,"streak":9,"avgLen":20,"q":24,"sw":3,"night":11,"st":10,"ci":4,"vo":0,"ph":8,"laugh":7,"ed":20,"reacts":18,"repGot":60,"medReply":120,"buddies":[["Заңғар рфмш",15],["Даниал",12],["Алих",5]],"long":"And Finally: Join Our Exclusive Cultural Picnic! 🤩","longLen":912,"first":"2025-08-06","last":"2026-09-09","sig":["коремиз","людей","нету"],"stk":"🤩"},
+{"name":"Aldiyar","user":"","n":222,"h":[4,4,0,0,0,1,0,0,14,12,9,19,1,21,1,12,6,4,14,0,5,24,61,10],"days":35,"streak":2,"avgLen":23,"q":16,"sw":13,"night":8,"st":9,"ci":1,"vo":0,"ph":8,"laugh":2,"ed":30,"reacts":31,"repGot":44,"medReply":31,"buddies":[["Даниал",21],["Кана",18],["Алих",6]],"long":"Пока вы там спиты и подушку целуете, я уже на тренировке упахиваюсь.","longLen":127,"first":"2025-08-06","last":"2026-10-30","sig":["админ","нуко","даник"],"stk":"😋"},
+{"name":"Robnoi Rodnoi","user":"","n":141,"h":[0,0,0,0,0,0,0,0,1,6,7,5,6,5,16,13,7,16,26,10,13,3,6,1],"days":47,"streak":2,"avgLen":50,"q":23,"sw":7,"night":0,"st":5,"ci":2,"vo":0,"ph":6,"laugh":1,"ed":10,"reacts":11,"repGot":45,"medReply":282,"buddies":[["Заңғар рфмш",16],["selan",6],["Кана",6]],"long":"Dear Students, As you may know, the Student Government was invited to observe the Town Hall meeting…","longLen":3404,"first":"2025-08-11","last":"2026-11-28","sig":["impact","school","social"],"stk":"🤯"},
+{"name":"alikhan","user":"","n":113,"h":[0,0,0,0,0,0,0,0,9,1,4,7,9,9,8,1,2,7,17,6,0,19,5,9],"days":36,"streak":4,"avgLen":14,"q":11,"sw":8,"night":0,"st":1,"ci":2,"vo":0,"ph":2,"laugh":6,"ed":3,"reacts":2,"repGot":39,"medReply":148,"buddies":[["selan",6],["Кана",3],["Даниал",3]],"long":"Предсказание для @alikhannnlll: Помни, что в жизни встречается и негатив, и позитив. Но в твоей в основном негатив","longLen":115,"first":"2025-09-09","last":"2026-11-12","sig":["меня"],"stk":"🌟"},
+{"name":"Hyper YoxX","user":"","n":103,"h":[9,7,0,0,0,0,0,0,0,1,10,8,9,2,4,0,10,5,3,0,4,14,8,9],"days":25,"streak":4,"avgLen":19,"q":17,"sw":14,"night":16,"st":6,"ci":0,"vo":0,"ph":4,"laugh":9,"ed":4,"reacts":5,"repGot":29,"medReply":101,"buddies":[["selan",10],["Даниал",10],["Zhanik",8]],"long":"Предсказание для @HyperioXxV: Если кажется, что день вот-вот закончится, а ты ничего не успеваешь — не переживай…","longLen":169,"first":"2025-08-14","last":"2026-02-05","sig":[],"stk":"🍬"},
+{"name":"kq","user":"","n":83,"h":[0,0,0,0,0,0,0,0,0,1,0,0,0,4,43,22,5,0,0,1,0,2,5,0],"days":12,"streak":2,"avgLen":20,"q":11,"sw":2,"night":0,"st":0,"ci":0,"vo":0,"ph":0,"laugh":2,"ed":4,"reacts":4,"repGot":27,"medReply":24,"buddies":[["Заңғар рфмш",10],["selan",4],["Даниал",3]],"long":"у маршала нет такого что она вот первую эссешку которую вы писали оффлайн будет сравнивать с последующими","longLen":122,"first":"2025-08-19","last":"2025-12-17","sig":[],"stk":""},
+{"name":"Дамир С. РФМШ","user":"","n":57,"h":[2,17,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,5],"days":4,"streak":2,"avgLen":14,"q":1,"sw":1,"night":34,"st":4,"ci":0,"vo":0,"ph":0,"laugh":0,"ed":1,"reacts":2,"repGot":6,"medReply":10,"buddies":[["Заңғар рфмш",7],["selan",6],["Zhanik",1]],"long":"Казир далбаеб болайн десенде конкуренция диснго","longLen":47,"first":"2025-08-05","last":"2025-08-11","sig":[],"stk":"🧠"},
+{"name":"akniyet","user":"","n":38,"h":[0,0,0,0,0,0,0,0,0,0,1,8,3,3,0,9,0,0,3,4,6,0,1,0],"days":15,"streak":2,"avgLen":19,"q":0,"sw":0,"night":0,"st":0,"ci":0,"vo":0,"ph":0,"laugh":0,"ed":5,"reacts":3,"repGot":11,"medReply":375,"buddies":[["Даниал",3],["Заңғар рфмш",3],["Алих",1]],"long":"3 misconceptions from article, beliefs and actions about fixed and growth mindsets, VUCA and why it is important for leadership","longLen":127,"first":"2025-08-11","last":"2026-11-27","sig":[],"stk":""},
+{"name":"don","user":"","n":24,"h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0],"days":1,"streak":1,"avgLen":20,"q":0,"sw":3,"night":0,"st":0,"ci":0,"vo":0,"ph":2,"laugh":0,"ed":0,"reacts":0,"repGot":12,"medReply":514,"buddies":[["Кана",1],["Aldiyar",1]],"long":"ладно я буду честен, хоть я и не фейк, но у меня есть мужское чтобы оставить лишь 1 даниала в этом чате","longLen":103,"first":"2026-02-17","last":"2026-02-17","sig":[],"stk":""},
+{"name":"Арсен РФМШ","user":"","n":23,"h":[5,0,3,1,0,0,0,0,0,0,2,2,0,1,0,0,1,2,5,0,0,0,1,0],"days":7,"streak":1,"avgLen":12,"q":0,"sw":0,"night":9,"st":3,"ci":0,"vo":0,"ph":0,"laugh":1,"ed":2,"reacts":2,"repGot":6,"medReply":167,"buddies":[["Даниал",4],["selan",2],["Кана",2]],"long":"Но не умеет летать поэтому только в атмосфере","longLen":45,"first":"2025-10-30","last":"2026-04-26","sig":[],"stk":"👄"},
+{"name":"Khamza Arshabay","user":"","n":3,"h":[0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0],"days":1,"streak":1,"avgLen":10,"q":0,"sw":0,"night":0,"st":2,"ci":0,"vo":0,"ph":0,"laugh":0,"ed":0,"reacts":0,"repGot":2,"medReply":9129,"buddies":[["Даниал",1]],"long":"Саня барго","longLen":10,"first":"2026-02-25","last":"2026-02-25","sig":[],"stk":"🖕"}
+];
+P.forEach((p, i) => p.rank = i + 1);
+
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-US');
+const pct = (a, b) => (100 * a / b).toFixed(1) + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mLabel = k => MON[+k.slice(5) - 1] + " '" + k.slice(2, 4);
+const dLabel = d => MON[+d.slice(5, 7) - 1] + ' ' + +d.slice(8) + ', ' + d.slice(0, 4);
+const secs = s => s == null ? '–' : s < 60 ? s + 's' : s < 3600 ? Math.round(s / 60) + 'm' : Math.round(s / 3600) + 'h';
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
+const peak = h => h.indexOf(Math.max(...h));
+const RATE = 200;
+
+function archetype(p) {
+  const r = k => p[k] / p.n, tags = [];
+  const ph = peak(p.h);
+  tags.push(r('night') > .1 ? 'Ночной гоблин 🌙' : ph < 12 ? 'Утренний дроп ☀️' : ph >= 21 ? 'Late-game player 🌆' : 'Дневной лутер 🎒');
+  if (r('sw') > .15) tags.push('Сапожник 🤬');
+  else if (r('laugh') > .1) tags.push('Хахакающий 😂');
+  else if (r('st') > .1) tags.push('Стикерпак 🧸');
+  else if (r('ci') > .02) tags.push('Кружочник ⭕');
+  else if (p.sw === 0 && p.n > 30) tags.push('Чистый рот 😇');
+  tags.push(p.streak + 'd streak');
+  return tags.join(' • ');
+}
+
+// ---------- hero + big numbers ----------
+$('#meta').textContent = `Aug 2025 – Nov 2026 • ${fmt(G.total)} messages • ${P.length} players • ${G.activeDays} active days`;
+const bign = [
+  [fmt(G.total), 'messages'], [fmt(G.totSw), 'swears'], [fmt(G.laughs), 'messages laughing'], [fmt(G.replies), 'replies'],
+  [fmt(G.media.sticker), 'stickers'], [fmt(G.media.photo), 'photos'], [fmt(G.media.circle), 'кружочки'], [fmt(G.edited), 'edited messages']
+];
+$('#bign').innerHTML = bign.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+// ---------- my wrapped ----------
+const sel = $('#who');
+function fillSelect(filter = '') {
+  const f = filter.trim().toLowerCase(), cur = sel.value;
+  const list = P.filter(p => !f || p.name.toLowerCase().includes(f) || p.user.toLowerCase().includes(f));
+  sel.innerHTML = list.map(p => `<option value="${p.rank}">#${p.rank} ${esc(p.name)} (${fmt(p.n)})</option>`).join('');
+  if (list.some(p => String(p.rank) === cur)) sel.value = cur;
+  if (list.length) render(+sel.value);
+}
+function render(rank) {
+  const p = P[rank - 1], ph = peak(p.h), maxH = Math.max(...p.h, 1);
+  const top = Math.max(1, Math.round(100 * rank / P.length));
+  const bars = p.h.map((v, i) => `<i class="${i === ph ? 'pk' : i < 5 ? 'n' : ''}" style="height:${Math.max(4, 100 * v / maxH)}%" title="${String(i).padStart(2, '0')}:00 — ${v}"></i>`).join('');
+  const hrs = p.h.map((_, i) => `<span>${i % 3 ? '' : i}</span>`).join('');
+  const buddies = p.buddies.length ? p.buddies.map(([n, c]) => `${esc(n)} (${c}×)`).join(' • ') : 'nobody yet';
+  $('#card').innerHTML = `
+    <div class="card-top">
+      <div style="min-width:0">
+        <div class="eyebrow">Rank #${rank} / ${P.length} • top ${top}%</div>
+        <h3>${esc(p.name)}</h3>
+        <span class="tag">${esc(archetype(p))}</span>
+      </div>
+      <div class="total"><b class="num">${fmt(p.n)}</b><span>messages • ${pct(p.n, G.total)} of chat</span></div>
+    </div>
+    <div class="tiles">
+      <div><b>${p.streak}d</b><span>Best streak (${p.days}d total)</span></div>
+      <div><b>${String(ph).padStart(2, '0')}:00</b><span>Peak hour</span></div>
+      <div><b>${secs(p.medReply)}</b><span>Median reply</span></div>
+      <div><b>${fmt(p.reacts)}⭐</b><span>Reacts received</span></div>
+    </div>
+    <div class="clock">
+      <div class="row"><span>🌙 24h clock (00h → 23h), purple = 00–04</span><span>${pct(p.night, p.n)} after midnight</span></div>
+      <div class="bars">${bars}</div><div class="hrs">${hrs}</div>
+    </div>
+    <div class="duo">
+      <div>🤝 <b>Top reply buddies:</b> ${buddies}</div>
+      <div>📊 <b>Habits:</b> ${p.q} questions • ${p.sw} swears (${pct(p.sw, p.n)}) • ${p.laugh} laughs • ${p.st} stickers${p.stk ? ' (fav ' + p.stk + ')' : ''} • ${p.ci} кружочки • ${p.ed} edits</div>
+      <div>🗣️ <b>Signature words:</b> ${p.sig.length ? p.sig.map(esc).join(', ') : 'too quiet to tell'} • replied to ${fmt(p.repGot)} times</div>
+      <div>📜 <b>Longest message:</b> ${fmt(p.longLen)} chars <span class="quote">“${esc(p.long)}”</span></div>
+    </div>
+    <div style="color:var(--muted);font-size:13px">First message ${dLabel(p.first)} • last ${dLabel(p.last)}</div>`;
+}
+$('#q').addEventListener('input', e => fillSelect(e.target.value));
+sel.addEventListener('change', () => render(+sel.value));
+let initial = 1; try { initial = +localStorage.getItem('fk-who') || 1 } catch (e) {}
+sel.addEventListener('change', () => { try { localStorage.setItem('fk-who', sel.value) } catch (e) {} });
+fillSelect(); sel.value = String(initial); render(initial);
+
+// ---------- charts ----------
+function vbars(el, xl, rows, color, labelFn) {
+  const max = Math.max(...rows.map(r => r[1]));
+  $(el).innerHTML = rows.map(([k, v]) => `<div title="${k}: ${labelFn(v)}"><em>${labelFn(v)}</em><i style="height:${100 * v / max}%;background:${color}"></i></div>`).join('');
+  $(xl).innerHTML = rows.map(([k]) => `<span>${k}</span>`).join('');
+}
+const months = Object.entries(G.swMonth);
+vbars('#months', '#monthsX', months.map(([k, v]) => [mLabel(k), v[1]]), 'var(--storm)', v => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v);
+vbars('#swear', '#swearX', months.filter(([, v]) => v[1] >= 100).map(([k, v]) => [mLabel(k), 100 * v[0] / v[1]]), 'var(--hot)', v => v.toFixed(1) + '%');
+vbars('#hours', '#hoursX', G.hours.map((v, i) => [i % 3 ? '' : String(i), v]), 'var(--rare)', () => '');
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const wdOrder = [1, 2, 3, 4, 5, 6, 0];
+vbars('#wd', '#wdX', wdOrder.map(i => [WD[i], G.wd[i]]), 'var(--uncommon)', v => (v / 1000).toFixed(1) + 'k');
+const swMax = G.sww[0][1];
+$('#sww').innerHTML = G.sww.map(([w, c]) => `<div class="hbar"><span>${esc(w)}</span><i style="width:${100 * c / swMax}%"></i><span>${fmt(c)}</span></div>`).join('');
+
+// ---------- leaderboard ----------
+$('#lb').innerHTML = `<thead><tr><th>#</th><th>Player</th><th class="r">Msgs</th><th class="r">Share</th><th class="r">Swear %</th><th class="r">Night %</th><th class="r">Reacts</th><th class="r">Streak</th></tr></thead><tbody>` +
+  P.map(p => `<tr data-r="${p.rank}"><td>${p.rank}</td><td>${esc(p.name)}</td><td class="r">${fmt(p.n)}</td><td class="r"><span class="share" style="width:${Math.max(2, 60 * p.n / P[0].n)}px"></span>${pct(p.n, G.total)}</td><td class="r">${pct(p.sw, p.n)}</td><td class="r">${pct(p.night, p.n)}</td><td class="r">${p.reacts}</td><td class="r">${p.streak}d</td></tr>`).join('') + '</tbody>';
+$('#lb').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-r]'); if (!tr) return;
+  $('#q').value = ''; fillSelect(); sel.value = tr.dataset.r; render(+tr.dataset.r);
+  $('#mine').scrollIntoView({behavior: 'smooth'});
+});
+
+// ---------- awards ----------
+const elig = P.filter(p => p.n >= RATE);
+const best = (list, f, dir = 1) => list.slice().sort((a, b) => dir * (f(b) - f(a)))[0];
+const T = {legend: ['Legendary', 'var(--legend)'], epic: ['Epic', 'var(--epic)'], rare: ['Rare', 'var(--rare)'], unc: ['Uncommon', 'var(--uncommon)'], com: ['Common', 'var(--common)']};
+const aw = [];
+const add = (tier, title, p, why) => aw.push({tier, title, p, why});
+let a;
+a = P[0]; add('legend', 'Главный яппер', a, `${fmt(a.n)} messages, ${pct(a.n, G.total)} of everything ever said here.`);
+a = best(elig, p => p.sw / p.n); add('epic', 'Сапожник года', a, `Swears in ${pct(a.sw, a.n)} of messages. ${a.sw} in total.`);
+a = best(P, p => p.sw); add('rare', 'Most swears, raw count', a, `${fmt(a.sw)} swears. Nobody else came close.`);
+a = best(elig, p => p.sw / p.n, -1); add('unc', 'Чистый рот', a, `${fmt(a.n)} messages and ${a.sw === 0 ? 'zero' : a.sw} swears. Respect.`);
+a = best(elig, p => p.night / p.n); add('epic', 'Ночной гоблин', a, `${pct(a.night, a.n)} of messages sent between 00:00 and 05:00.`);
+a = best(elig, p => p.laugh / p.n); add('rare', 'Хахакающий', a, `Laughs in ${pct(a.laugh, a.n)} of messages (${a.laugh} total).`);
+a = best(elig, p => p.st / p.n); add('unc', 'Стикерпак', a, `${a.st} stickers, ${pct(a.st, a.n)} of their messages.`);
+a = best(P, p => p.ci); add('rare', 'Король кружочков', a, `${a.ci} кружочки. The face of the chat, literally.`);
+a = best(P, p => p.repGot); add('legend', 'Reply magnet', a, `Got replied to ${fmt(a.repGot)} times.`);
+a = best(elig, p => p.medReply, -1); add('epic', 'Speedrunner', a, `Median reply in ${secs(a.medReply)}.`);
+a = best(P, p => p.streak); add('legend', 'Never logged off', a, `${a.streak}-day streak, ${a.days} active days overall.`);
+a = best(elig, p => p.q / p.n); add('com', 'Почемучка', a, `${a.q} questions, ${pct(a.q, a.n)} of messages end in confusion.`);
+a = best(elig, p => p.ed / p.n); add('com', 'Ctrl+Z addict', a, `Edited ${a.ed} messages (${pct(a.ed, a.n)}).`);
+a = best(P, p => p.longLen); add('unc', 'Писатель', a, `Longest message in the chat: ${fmt(a.longLen)} characters.`);
+a = P.find(p => p.name === 'Диас'); add('epic', 'Newcomer speedrun', a, `${a.n} messages in ${days(a.first, G.to)} days since joining.`);
+a = P.find(p => p.name === 'don'); add('com', 'One-day wonder', a, `All ${a.n} messages in one hour, then vanished. Came to leave only one Даниал in the chat.`);
+const order = ['legend', 'epic', 'rare', 'unc', 'com'];
+aw.sort((x, y) => order.indexOf(x.tier) - order.indexOf(y.tier));
+$('#awards').innerHTML = aw.map(x => `<div class="award" style="--c:${T[x.tier][1]}"><span class="tier">${T[x.tier][0]}</span><h3>${esc(x.title)}</h3><span class="who">${esc(x.p.name)}</span><p>${esc(x.why)}</p></div>`).join('');
+
+// ---------- story ----------
+const sw = k => 100 * G.swMonth[k][0] / G.swMonth[k][1];
+const sailor = best(elig, p => p.sw / p.n), night = best(P, p => p.night), clean = best(elig, p => p.sw / p.n, -1);
+const S = [
+  {k: 'Season recap', big: fmt(G.total), txt: `messages in ${days(G.from, G.to)} days. ${P.length} players dropped in. The chat was alive on ${G.activeDays} of those days.`, g: 'linear-gradient(150deg,#6d28d9,#1e1b4b)'},
+  {k: 'The yapper', big: P[0].name, txt: `${fmt(P[0].n)} messages. That is ${pct(P[0].n, G.total)} of the whole chat, followed by ${P[1].name} (${fmt(P[1].n)}) and ${P[2].name} (${fmt(P[2].n)}).`, g: 'linear-gradient(150deg,#b45309,#451a03)'},
+  {k: 'Swearflation', big: `${sw('2025-08').toFixed(1)}% → ${sw('2026-11').toFixed(1)}%`, txt: `Share of messages with a swear, Aug '25 vs Nov '26. Second year hit different. «бля» alone was said ${fmt(G.sww[0][1])} times.`, g: 'linear-gradient(150deg,#be123c,#3f0d1a)'},
+  {k: 'The great silence', big: `${G.gap[0]} days`, txt: `Nobody said a word from ${dLabel(G.gap[1])} to ${dLabel(G.gap[2])}. Then September 2026 dropped ${fmt(G.swMonth['2026-09'][1])} messages.`, g: 'linear-gradient(150deg,#0f766e,#042f2e)'},
+  {k: 'Busiest day ever', big: fmt(G.topDays[0][1]), txt: `messages on ${dLabel(G.topDays[0][0])}. ${G.bdTop[0][0]} carried with ${G.bdTop[0][1]} of them.`, g: 'linear-gradient(150deg,#1d4ed8,#0b1437)'},
+  {k: 'Night shift', big: fmt(G.hours[0] + G.hours[1] + G.hours[2] + G.hours[3] + G.hours[4]), txt: `messages sent between midnight and 5 AM. ${night.name} alone posted ${night.night} of them.`, g: 'linear-gradient(150deg,#4c1d95,#0b0820)'},
+  {k: 'Сапожник года', big: pct(sailor.sw, sailor.n), txt: `of ${sailor.name}'s messages contain a swear. Meanwhile ${clean.name} sent ${fmt(clean.n)} messages with ${clean.sw === 0 ? 'zero' : clean.sw} swears.`, g: 'linear-gradient(150deg,#9f1239,#1c0610)'},
+  {k: 'So close', big: '14 / 20', txt: 'Даниал asked for 20 likes. The chat delivered 14. Still the most-reacted message of the season.', q: '"Если это сообщение набирает 20 лайков" — Даниал, Aug 10 2026', g: 'linear-gradient(150deg,#a16207,#2a1503)'},
+  {k: 'Longest laugh', big: `${G.longestHa[0]} chars`, txt: `of pure «ахах», courtesy of ${G.longestHa[1]}. The chat laughed in ${fmt(G.laughs)} messages total.`, q: G.longestHa[2], g: 'linear-gradient(150deg,#15803d,#052e16)'},
+  {k: 'Reaction economy', big: `❤ × ${fmt(G.react[0][1])}`, txt: `Hearts beat everything. Runners-up: 🐳 ${G.react[1][1]}, 💅 ${G.react[2][1]}, 💘 ${G.react[3][1]}. Most-used sticker: ${G.stickers[0][0]} (${G.stickers[0][1]}×).`, g: 'linear-gradient(150deg,#db2777,#3b0a24)'},
+  {k: 'Origin story', big: 'форнайт клуб?', txt: 'Somebody saw this chat on Кана\'s phone and asked the real question. Nobody here has said the word «fortnite» since.', q: '"у меня челики когда видели эту группу спрашивали «у нас че форнайт клуб есть?»" — Кана', g: 'linear-gradient(150deg,#7c3aed,#0d0b1a)'},
+  {k: 'GG', big: 'Victory?', txt: `Friday is the loudest day (${fmt(G.wd[5])} messages), 13:00 the loudest hour. See you next season. Open "My Wrapped" to find your own card.`, g: 'linear-gradient(150deg,#ca8a04,#4c1d95)'}
+];
+let si = 0, timer = null, paused = false;
+const story = $('#story');
+$('#prog').innerHTML = S.map(() => '<i><b></b></i>').join('');
+function show(i) {
+  si = Math.max(0, Math.min(S.length - 1, i));
+  const s = S[si];
+  [...$('#prog').children].forEach((el, j) => { el.className = j < si ? 'done' : ''; });
+  const on = $('#prog').children[si]; void on.offsetWidth; on.className = 'on';
+  $('#slide').innerHTML = `<div class="slide" style="--g:${s.g}"><div class="k">${String(si + 1).padStart(2, '0')} / ${esc(s.k)}</div><div><div class="big">${esc(s.big)}</div><div class="txt">${esc(s.txt)}</div></div>${s.q ? `<div class="q">${esc(s.q)}</div>` : '<div></div>'}</div>`;
+  clearTimeout(timer);
+  if (!paused) timer = setTimeout(() => si < S.length - 1 ? show(si + 1) : null, 6000);
+}
+function open() { story.hidden = false; paused = false; story.classList.remove('paused'); $('#pause').textContent = '❚❚ Pause'; show(0); $('#next').focus(); }
+function close() { story.hidden = true; clearTimeout(timer); }
+$('#play').onclick = open;
+$('#close').onclick = close;
+$('#next').onclick = () => si < S.length - 1 ? show(si + 1) : close();
+$('#prev').onclick = () => show(si - 1);
+$('#pause').onclick = () => { paused = !paused; story.classList.toggle('paused', paused); $('#pause').textContent = paused ? '▶ Play' : '❚❚ Pause'; paused ? clearTimeout(timer) : show(si); };
+$('#jump').onclick = () => $('#mine').scrollIntoView({behavior: 'smooth'});
+document.addEventListener('keydown', e => { if (story.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') show(si - 1); });
+</script>
+</body>
+</html>
