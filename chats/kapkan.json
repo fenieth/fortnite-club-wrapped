@@ -1,0 +1,22 @@
+{
+  "kind": "whatsapp",
+  "key": "kp",
+  "title": "Капкан",
+  "prompt": "~/капкан $ ./wrapped --oct-25-nov-26",
+  "game": "Капкан Dive",
+  "gamesSub": "Майн and HermitCraft: the official curriculum",
+  "names": {
+    "alibek": "Алибек", "Таир": "Таир", "Байтас": "Байтас", "Nurgul": "Нургуль", "альнури": "Альнур",
+    "Нуни": "Нурали", "3🍵🍵🍵🍵🍵🍵🍵": "Зере", "…": "Гость"
+  },
+  "gags": {
+    "школа": "школ", "стадить": "стади|study", "сигма": "сигма|sigma", "Мейр": "мейр", "майн": "\\bмайн|minecraft|хермит|hermit",
+    "Арай": "\\bарай", "Анель": "\\bанел|жанел", "попайс": "попайс|popeyes", "капкан": "капкан", "Адай": "\\bадай",
+    "мафия": "мафи", "Диас": "\\bдиас"
+  },
+  "slides": [
+    {"k": "Самый бейби фейснутый", "big": "Нурали", "txt": "Round 1: Алибек and Таир tied at 2, Нурали got 0. Таир called a rematch, and Нурали won it with 4 votes.", "g": "linear-gradient(150deg,#db2777,#3b0a24)"},
+    {"k": "Стадить?", "big": "5 × «Неа»", "txt": "«Кто учиться после школы сегодня?» got 5 × «я». A different day, «Стадить?» got 5 × «Неа». Both are true.", "g": "linear-gradient(150deg,#0369a1,#0c1a33)"},
+    {"k": "Носки", "big": "2 – 1", "txt": "«А можно абу если у него носки наоборот надеты?» The chat said no, 2 to 1.", "g": "linear-gradient(150deg,#4d7c0f,#1a2e05)"}
+  ]
+}

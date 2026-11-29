@@ -656,14 +656,16 @@ drawBoard(); startScreen();
 
 // ---------------- STORY ----------------
 const sw = k => { const i = G.months.indexOf(k); return 100 * G.swMonth[i][0] / G.swMonth[i][1]; };
+const bigMonths = G.months.filter((k, i) => G.swMonth[i][1] >= 100);  // ignore near-empty months
+const afterGap = G.months.filter(k => k >= D.gap.b[0].slice(0, 7)).reduce((a, k) => G.mcount[G.months.indexOf(k)] > G.mcount[G.months.indexOf(a)] ? k : a);  // biggest month after the silence
 const sailor = topList(elig, r('sw'), 1, 1)[0], night = topList(P, p => p.night, 1, 1)[0], clean = topList(elig, r('sw'), -1, 1)[0], fast = topList(elig, p => p.medReply, -1, 1)[0];
 const zm = D.polls.find(p => p.tot > 100);
 const S = [
   {k: 'Season recap', big: fmt(G.total), txt: `messages in ${daysBetween(G.from_, G.to)} days. ${P.length} players dropped in. The chat was alive on ${G.activeDays} of those days.`, g: 'linear-gradient(150deg,#6d28d9,#1e1b4b)'},
   D.titles.length > 1 && {k: 'Identity crisis', big: `${D.titles.length} names`, txt: `The chat has had ${D.titles.length} names. Current one: «${D.titles.at(-1)[2]}».`, q: D.titles.map(t => t[2]).join(' → '), g: 'linear-gradient(150deg,#0e7490,#082f49)'},
   {k: 'The yapper', big: P[0].name, txt: `${fmt(P[0].n)} messages, ${pct(P[0].n, G.total)} of the whole chat. Then ${P[1].name} (${fmt(P[1].n)}) and ${P[2].name} (${fmt(P[2].n)}).`, g: 'linear-gradient(150deg,#b45309,#451a03)'},
-  {k: 'Swearflation', big: `${sw(G.months[0]).toFixed(1)}% → ${sw(G.months.at(-1)).toFixed(1)}%`, txt: `Share of messages with a swear, first month vs this month. «${G.sww[0][0]}» alone: ${fmt(G.sww[0][1])} times. 2027 forecast: ${D.forecast.sw}%.`, g: 'linear-gradient(150deg,#be123c,#3f0d1a)'},
-  {k: 'The great silence', big: `${gapD} days`, txt: `Nobody said a word from ${dLabel(D.gap.a[0])} to ${dLabel(D.gap.b[0])}. Then Fall '26 dropped ${fmt(D.sem.at(-1).n)} messages.`, g: 'linear-gradient(150deg,#0f766e,#042f2e)'},
+  {k: 'Swearflation', big: `${sw(bigMonths[0]).toFixed(1)}% → ${sw(bigMonths.at(-1)).toFixed(1)}%`, txt: `Share of messages with a swear, ${mLabel(bigMonths[0])} vs ${mLabel(bigMonths.at(-1))}. «${G.sww[0][0]}» alone: ${fmt(G.sww[0][1])} times. 2027 forecast: ${D.forecast.sw}%.`, g: 'linear-gradient(150deg,#be123c,#3f0d1a)'},
+  {k: 'The great silence', big: `${gapD} days`, txt: `Nobody said a word from ${dLabel(D.gap.a[0])} to ${dLabel(D.gap.b[0])}. Then the chat came back: ${mLabel(afterGap)} hit ${fmt(G.mcount[G.months.indexOf(afterGap)])} messages.`, g: 'linear-gradient(150deg,#0f766e,#042f2e)'},
   {k: 'Busiest day ever', big: fmt(G.busiest[0][1]), txt: `messages on ${dLabel(G.busiest[0][0])}. MVP: ${G.busiest[0][2]}.`, g: 'linear-gradient(150deg,#1d4ed8,#0b1437)'},
   {k: 'Firefight', big: `${D.fire.n}/min`, txt: `${D.fire.at}: the fastest minute in chat history. ${D.fire.who[0][0]} fired ${D.fire.who[0][1]} of them.`, g: 'linear-gradient(150deg,#c2410c,#2a0e03)'},
   {k: 'Rent free', big: D.gags[0].k, txt: `Mentioned ${fmt(D.gags[0].n)} times. ${D.gags[1].k} (${D.gags[1].n}) and ${D.gags[2].k} (${D.gags[2].n}) right behind. Top fan: ${D.gags[0].who}.`, q: D.gags[0].q ? `“${D.gags[0].q}” — ${D.gags[0].qBy}` : '', g: 'linear-gradient(150deg,#4d7c0f,#1a2e05)'},
