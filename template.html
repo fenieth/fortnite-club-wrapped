@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Фортнайт клуб Wrapped</title>
-<meta name="description" content="Season recap of the Фортнайт клуб в НУ chat: story mode, personal cards, awards, lore and a chat-trivia dive game.">
+<title>__TITLE__ Wrapped</title>
+<meta name="description" content="Season recap of the __TITLE__ chat: story mode, personal cards, awards, lore and a chat-trivia dive game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -179,11 +179,11 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="prompt">~/фортнайт-клуб $ ./wrapped --season 2025-26</span>
-    <h1>Фортнайт клуб в НУ<small>WRAPPED</small></h1>
+    <span class="prompt">__PROMPT__</span>
+    <h1>__TITLE__<small>WRAPPED</small></h1>
     <div class="muted num" id="meta"></div>
     <div class="cta">
-      <button class="btn green" data-go="dive">🤿 Play Фортнайт Dive</button>
+      <button class="btn green" data-go="dive">🤿 Play __GAME__</button>
       <button class="btn" id="play">▶ Story mode</button>
       <button class="btn alt" data-go="wrapped">🪪 My Wrapped</button>
     </div>
@@ -195,7 +195,7 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
   <section class="tab" id="tab-dive" role="tabpanel">
     <div class="dive">
       <div class="panel">
-        <div class="head"><div><h2>🤿 Фортнайт Dive</h2><p class="sub">7 prompts, 25 s each. Type a real answer from the chat. Obvious answers float near the boat; deep cuts sink you to 1000 m.</p></div></div>
+        <div class="head"><div><h2>🤿 __GAME__</h2><p class="sub">7 prompts, 25 s each. Type a real answer from the chat. Obvious answers float near the boat; deep cuts sink you to 1000 m.</p></div></div>
         <div class="sea" id="sea">
           <div class="hud"><span id="g-depth">DEPTH 0 m</span><span id="g-step">PROMPT – / 7</span></div>
           <div class="boat" aria-hidden="true">⛵</div>
@@ -254,8 +254,8 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
     <div class="grid2">
       <div class="panel"><h2>🔥 Busiest days</h2><ol class="list" id="busiest"></ol></div>
       <div class="panel"><h2>👥 Top 15 all-time</h2><div id="top15" style="display:grid;gap:5px"></div></div>
-      <div class="panel"><h2>🤝 Reply BFFs</h2><p class="sub">Most replies between two people, both directions</p><ol class="list" id="bffs"></ol></div>
-      <div class="panel"><h2>⭐ Most reactions received</h2><ol class="list" id="reactRec"></ol></div>
+      <div class="panel"><h2>🤝 Reply BFFs</h2><p class="sub" id="bffSub">Most replies between two people, both directions</p><ol class="list" id="bffs"></ol></div>
+      <div class="panel"><h2 id="rxTitle">⭐ Most reactions received</h2><ol class="list" id="reactRec"></ol></div>
     </div>
   </section>
 
@@ -269,10 +269,10 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
       <div class="panel"><h2>🔥 Ironman streaks</h2><p class="sub">Most consecutive days with a message</p><ol class="list" id="streaks"></ol></div>
       <div class="panel"><h2>⚡ Fastest fingers</h2><p class="sub">Median reply time, 200+ messages</p><ol class="list" id="fast"></ol></div>
       <div class="panel"><h2>📅 Every-month regulars</h2><p class="sub" id="regSub"></p><ol class="list" id="regulars"></ol></div>
-      <div class="panel"><h2>🚀 Benchwarmer → MVP</h2><p class="sub">Share of messages, Fall '25 vs Fall '26</p><ol class="list" id="improved"></ol></div>
+      <div class="panel"><h2>🚀 Benchwarmer → MVP</h2><p class="sub" id="impSub"></p><ol class="list" id="improved"></ol></div>
       <div class="panel"><h2>👻 Last words before vanishing</h2><p class="sub">Nothing in the last 60 days</p><ol class="list" id="retired"></ol></div>
       <div class="panel"><h2>🤐 Talking to the wall</h2><p class="sub">Share of messages with no reply and no reaction, 100+ messages</p><ol class="list" id="wall"></ol></div>
-      <div class="panel"><h2>🥊 Fastest 1v1 debates</h2><p class="sub">Reply ping-pong under 3 minutes</p><ol class="list" id="debates"></ol></div>
+      <div class="panel"><h2>🥊 Fastest 1v1 debates</h2><p class="sub" id="debSub">Reply ping-pong under 3 minutes</p><ol class="list" id="debates"></ol></div>
       <div class="panel"><h2>🫠 Ratio'd hall</h2><p class="sub">Replies that got more reactions than the original</p><ol class="list" id="ratio"></ol></div>
     </div>
   </section>
@@ -291,7 +291,7 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
     <div class="panel"><h2>🎓 Courses, ranked by suffering</h2><p class="sub">Mentions across the whole chat, who brings it up most, and the best quote</p><div class="grid2" id="courses"></div></div>
     <div class="grid2">
       <div class="panel"><h2>😰 Panic words</h2><div id="panic" style="display:grid;gap:6px"></div></div>
-      <div class="panel"><h2>🎮 Games discussed</h2><p class="sub">For a Fortnite club, Fortnite barely comes up</p><div id="games" style="display:grid;gap:6px"></div></div>
+      <div class="panel"><h2>🎮 Games discussed</h2><p class="sub" id="gamesSub"></p><div id="games" style="display:grid;gap:6px"></div></div>
     </div>
   </section>
 
@@ -326,7 +326,7 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
       <div class="panel"><h2>📢 Top forwarded sources</h2><ol class="list" id="fwd"></ol></div>
       <div class="panel"><h2>🔗 Top shared domains</h2><ol class="list" id="domains"></ol></div>
       <div class="panel"><h2>📌 Pin graveyard</h2><ol class="list" id="pins"></ol></div>
-      <div class="panel"><h2>💖 Most beloved messages</h2><ol class="list" id="beloved"></ol></div>
+      <div class="panel"><h2 id="belTitle">💖 Most beloved messages</h2><ol class="list" id="beloved"></ol></div>
     </div>
     <div class="panel"><h2>💀 Most tragic (😭 👎 🤡)</h2><ol class="list" id="tragic"></ol></div>
   </section>
@@ -343,7 +343,9 @@ td { padding: 8px 10px; border-bottom: 1px solid #ffffff0d; white-space: nowrap 
 
 <script>
 const D = __DATA__;
-const G = D.g, P = D.p;
+const G = D.g, P = D.p, META = D.meta, K = META.key, WA = META.kind === 'whatsapp';
+const RX = WA ? {icon: '😂', noun: 'laughs triggered', per: 'laughs triggered per message'} : {icon: '⭐', noun: 'reactions', per: 'reactions per message'};
+const REP = WA ? 'responses' : 'replies';
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n).toLocaleString('en-US');
 const pct = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : '–';
@@ -430,7 +432,7 @@ function render(rank) {
       <div><b>${p.streak}d</b><span>Best streak (${p.days}d total)</span></div>
       <div><b>${String(ph).padStart(2, '0')}:00</b><span>Peak hour</span></div>
       <div><b>${secs(p.medReply)}</b><span>Median reply</span></div>
-      <div><b>${fmt(p.reacts)}⭐</b><span>Reacts received</span></div>
+      <div><b>${fmt(p.reacts)}${RX.icon}</b><span>${WA ? 'Laughs triggered' : 'Reacts received'}</span></div>
     </div>
     <div class="clock">
       <div class="row"><span>🌙 24h clock (00h → 23h), purple = 00–04</span><span>${pct(p.night, p.n)} after midnight • Ignored: ${pct(p.ignored, p.n)}</span></div>
@@ -438,19 +440,19 @@ function render(rank) {
     </div>
     <div class="duo">
       <div>🤝 <b>Top reply buddies:</b> ${buddies}</div>
-      <div>📊 <b>Habits:</b> ${p.q} questions • ${p.sw} swears (${pct(p.sw, p.n)}) • ${p.laugh} laughs • ${p.st} stickers${p.stk ? ' (fav ' + p.stk + ')' : ''} • ${p.ci} кружочки • ${p.vo} voice • ${p.ed} edits</div>
-      <div>🗣️ <b>Signature words:</b> ${p.sig.length ? p.sig.map(esc).join(', ') : 'too quiet to tell'} • replied to ${fmt(p.repGot)} times${p.kz ? ` • ${pct(p.kz, p.n)} қазақша` : ''}</div>
+      <div>📊 <b>Habits:</b> ${p.q} questions • ${p.sw} swears (${pct(p.sw, p.n)}) • ${p.laugh} laughs • ${p.st} stickers${p.stk ? ' (fav ' + p.stk + ')' : ''} • ${p.ci} кружочки • ${p.vo} voice • ${p.ed} edits${p.dele ? ` • ${p.dele} deleted` : ''}</div>
+      <div>🗣️ <b>Signature words:</b> ${p.sig.length ? p.sig.map(esc).join(', ') : 'too quiet to tell'} • got ${fmt(p.repGot)} ${REP}${p.kz ? ` • ${pct(p.kz, p.n)} қазақша` : ''}</div>
       <div>📜 <b>Longest message:</b> ${fmt(p.longLen)} chars <span class="q">“${esc(p.long)}”</span></div>
     </div>
     <div class="muted" style="font-size:13px">First message ${dLabel(p.first)} • last ${dLabel(p.last)}${p.mbti ? ` • ${p.mbti} “${MB[p.mbti]}”` : ''}</div>`;
 }
 $('#q').addEventListener('input', e => fillSelect(e.target.value));
-sel.addEventListener('change', () => { render(+sel.value); store.set('fk-who', sel.value); });
-fillSelect(); { const w = store.get('fk-who', '1'); if (P[w - 1]) { sel.value = w; render(+w); } }
+sel.addEventListener('change', () => { render(+sel.value); store.set(K + '-who', sel.value); });
+fillSelect(); { const w = store.get(K + '-who', '1'); if (P[w - 1]) { sel.value = w; render(+w); } }
 
 // ---------------- OVERVIEW ----------------
 $('#bign').innerHTML = [
-  [fmt(G.total), `messages, ~${Math.round(G.total / G.activeDays)}/active day`], [fmt(G.totSw), 'swears'], [fmt(G.laughs), 'messages laughing'], [fmt(G.replies), 'replies'],
+  [fmt(G.total), `messages, ~${Math.round(G.total / G.activeDays)}/active day`], [fmt(G.totSw), 'swears'], [fmt(G.laughs), 'messages laughing'], [fmt(G.replies), REP],
   [fmt(Math.round(G.words / 300)), 'book pages of text 📖'], [fmt(G.media.sticker || 0), 'stickers'], [fmt(G.media.circle || 0), 'кружочки'], [fmt(G.edited), 'edited messages']
 ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
 $('#sems').innerHTML = D.sem.map(s => `<div class="stat"><span class="k">${esc(s.name)}</span><b>${fmt(s.n)}</b><p>${s.perDay} msgs/day • MVP ${esc(s.top)}</p><p>Swear ${s.sw}% • Night ${s.night}% • Laugh ${s.laugh}%</p></div>`).join('');
@@ -458,7 +460,8 @@ const gapD = Math.floor(D.gap.sec / 86400), gapH = Math.floor(D.gap.sec % 86400 
 $('#funnies').innerHTML = [
   ['⚡ Fastest firefight', `${D.fire.n} msgs / min`, `${esc(D.fire.at)} — led by ${D.fire.who.map(w => esc(w[0]) + ' (' + w[1] + ')').join(', ')}`],
   ['🤫 Longest silence', `${gapD}d ${gapH}h`, `${dLabel(D.gap.a[0])} → ${dLabel(D.gap.b[0])}. Broken by ${esc(D.gap.b[1])}: <span class="q">“${esc(D.gap.b[2])}”</span>`],
-  ['✏️ Edit of shame', `${secs(D.edit.sec)} later`, `${esc(D.edit.who)} edited a message from ${dLabel(D.edit.d)}: <span class="q">“${esc(D.edit.t)}”</span>`],
+  D.edit ? ['✏️ Edit of shame', `${secs(D.edit.sec)} later`, `${esc(D.edit.who)} edited a message from ${dLabel(D.edit.d)}: <span class="q">“${esc(D.edit.t)}”</span>`]
+    : ['🗑️ Deleted messages', fmt(G.deleted), `Top deleter: ${esc(topList(P, p => p.dele, 1, 1)[0].name)} (${topList(P, p => p.dele, 1, 1)[0].dele}). ${fmt(G.edited)} more were edited.`],
   ['😂 Longest laugh', `${D.laugh[0]} chars`, `${esc(D.laugh[1])}: <span class="q">${esc(D.laugh[2])}</span>`],
   ['⌨️ Keyboard smash record', `${D.smash[0].length} chars`, `${esc(D.smash[1])}, ${D.smash[2] ? dLabel(D.smash[2]) : ''}: <span class="q">${esc(D.smash[0])}</span>`],
   ['🔮 2027 forecast', `${D.forecast.sw}%`, `of messages will contain a swear by Nov 2027 if the trend holds (+${D.forecast.slope} points a month).`]
@@ -466,7 +469,7 @@ $('#funnies').innerHTML = [
 $('#dejavu').innerHTML = D.dejavu.map(([q, c]) => li(`<span class="q">“${esc(q)}”</span>`, c + '×')).join('');
 hbars('#campus', D.campus.map(c => [c.k, c.n]), 'var(--rare)');
 hbars('#lang', D.lang, 'var(--uncommon)', v => pct(v, D.lang.reduce((a, x) => a + x[1], 0)));
-const MEDIA = {sticker: 'Stickers', photo: 'Photos', circle: 'Кружочки', document: 'Files', webpage: 'Link previews', voice: 'Voice notes', gif: 'GIFs', poll: 'Polls', dice: 'Dice 🎲', story: 'Stories', video: 'Videos'};
+const MEDIA = {deleted: 'Deleted 🗑️', sticker: 'Stickers', photo: 'Photos', circle: 'Кружочки', document: 'Files', webpage: 'Link previews', voice: 'Voice notes', gif: 'GIFs', poll: 'Polls', dice: 'Dice 🎲', story: 'Stories', video: 'Videos'};
 hbars('#media', Object.entries(G.media).map(([k, v]) => [MEDIA[k] || k, v]), 'var(--storm)');
 $('#gags').innerHTML = D.gags.map(g => `<div class="stat"><span class="k">${esc(g.k)}</span><b>${fmt(g.n)}×</b><p>Top fan: ${esc(g.who)} (${g.whoN})</p>${g.q ? `<p class="q">“${esc(g.q)}” — ${esc(g.qBy)}</p>` : ''}</div>`).join('');
 { const max = D.words[0][1], cols = ['var(--fg)', 'var(--storm-2)', 'var(--legend)', 'var(--rare)', 'var(--uncommon)'];
@@ -489,7 +492,7 @@ vbars('#swear', '#swearX', G.months.map((k, i) => [k, G.swMonth[i]]).filter(([, 
 $('#busiest').innerHTML = G.busiest.map(([d, c, w]) => li(dLabel(d), fmt(c) + ' msgs', 'MVP: ' + esc(w))).join('');
 hbars('#top15', P.slice(0, 15).map(p => [p.name, p.n]), 'var(--storm)');
 $('#bffs').innerHTML = D.bffs.map(([a, b, c]) => li(`${esc(a)} ↔ ${esc(b)}`, fmt(c))).join('');
-$('#reactRec').innerHTML = topList(P, p => p.reacts).map(p => li(esc(p.name), fmt(p.reacts) + ' ⭐', `${(p.reacts / p.n).toFixed(2)} per message`)).join('');
+$('#reactRec').innerHTML = topList(P, p => p.reacts).map(p => li(esc(p.name), fmt(p.reacts) + ' ' + RX.icon, `${(p.reacts / p.n).toFixed(2)} per message`)).join('');
 
 // ---------------- MONTHLY ----------------
 $('#monthSel').innerHTML = G.months.slice().reverse().map(k => `<option value="${k}">${mLabel(k)} (${fmt(G.mcount[G.months.indexOf(k)])})</option>`).join('');
@@ -512,11 +515,11 @@ const AW = [
   ['legend', '🗣️', 'Главный яппер', 'Most messages', P, p => p.n, 1, p => fmt(p.n) + ' msgs'],
   ['legend', '🤬', 'Сапожник года', 'Most swears, total', P, p => p.sw, 1, p => fmt(p.sw)],
   ['legend', '🔥', 'Never logged off', 'Longest daily streak', P, p => p.streak, 1, p => p.streak + 'd'],
-  ['legend', '🧲', 'Reply magnet', 'Most replies received', P, p => p.repGot, 1, p => fmt(p.repGot)],
+  ['legend', '🧲', 'Reply magnet', 'Most ' + REP + ' received', P, p => p.repGot, 1, p => fmt(p.repGot)],
   ['epic', '🌶️', 'Swear density', 'Highest swear rate', elig, r('sw'), 1, p => pct(p.sw, p.n)],
   ['epic', '🦉', 'Ночной гоблин', 'Most messages 00:00–05:00', elig, r('night'), 1, p => pct(p.night, p.n)],
   ['epic', '⚡', 'Speedrunner', 'Fastest median reply', elig, p => p.medReply, -1, p => secs(p.medReply)],
-  ['epic', '⭐', 'Crowd pleaser', 'Most reactions per message', elig, p => p.reacts / p.n, 1, p => (p.reacts / p.n).toFixed(2)],
+  ['epic', '⭐', 'Crowd pleaser', RX.per[0].toUpperCase() + RX.per.slice(1), elig, p => p.reacts / p.n, 1, p => (p.reacts / p.n).toFixed(2)],
   ['epic', '📅', 'Everyday hero', 'Most active days', P, p => p.days, 1, p => p.days + ' days'],
   ['rare', '😇', 'Чистый рот', 'Lowest swear rate', elig, r('sw'), -1, p => pct(p.sw, p.n)],
   ['rare', '😂', 'Хахакающий', 'Highest laugh rate', elig, r('laugh'), 1, p => pct(p.laugh, p.n)],
@@ -580,16 +583,16 @@ function quizNext() {
 $('#qzNext').onclick = quizNext; quizNext();
 $('#titles').innerHTML = D.titles.map(([d, by, t]) => li(`«${esc(t)}»`, dLabel(d), 'by ' + esc(by))).join('');
 $('#deep').innerHTML = D.deep.map(([n, ppl, by, t, d]) => li(`${esc(by)}: “${esc(t)}”`, `${n} msgs`, `${ppl} people • ${dLabel(d)}`)).join('');
-$('#chron').innerHTML = D.chron.map(c => `<div><div class="m">${mLabel(c.m)}<small>${fmt(c.n)} msgs</small></div><div style="min-width:0"><p>MVP <b>${esc(c.top)}</b> (${fmt(c.topN)}) • loudest day ${dLabel(c.peak[0])} (${c.peak[1]}) • swear ${c.sw}%</p>${c.best ? `<p class="q">“${esc(c.best[0])}” — ${esc(c.best[1])}, ${c.best[2]} ❤</p>` : ''}${c.ev.length ? `<ul>${c.ev.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
+$('#chron').innerHTML = D.chron.map(c => `<div><div class="m">${mLabel(c.m)}<small>${fmt(c.n)} msgs</small></div><div style="min-width:0"><p>MVP <b>${esc(c.top)}</b> (${fmt(c.topN)}) • loudest day ${dLabel(c.peak[0])} (${c.peak[1]}) • swear ${c.sw}%</p>${c.best ? `<p class="q">“${esc(c.best[0])}” — ${esc(c.best[1])}, ${c.best[2]} ${WA ? '😂' : '❤'}</p>` : ''}${c.ev.length ? `<ul>${c.ev.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
 
 // ---------------- POLLS ----------------
-$('#pollSub').textContent = `${D.polls.length} polls. Emergency democracy, mostly about where to go and what to drop.`;
+$('#pollSub').textContent = `${D.polls.length} polls. Emergency democracy.`;
 $('#polls').innerHTML = D.polls.slice().reverse().map(p => { const known = p.a.some(a => a[1] != null), max = Math.max(1, ...p.a.map(a => a[1] || 0));
   return `<div class="stat"><span class="k">${dLabel(p.d)} • ${esc(p.by)} • ${fmt(p.tot)} votes</span><p style="color:var(--fg);font-weight:700;font-size:15px">${esc(p.q)}</p>${p.a.map(([a, v]) => known ? `<div class="hbar" style="--c:var(--rare)"><span title="${esc(a)}">${esc(a)}</span><i style="width:${Math.max(1, 100 * (v || 0) / max)}%"></i><span>${v ?? 0}</span></div>` : `<span class="chip">${esc(a)}</span>`).join('')}${known ? '' : '<p>Results hidden (anonymous or not voted by the exporter)</p>'}</div>`; }).join('');
 $('#fwd').innerHTML = D.fwd.map(([n, c]) => li(esc(n), c + '×')).join('');
 $('#domains').innerHTML = D.domains.map(([n, c]) => li(esc(n), c + '×')).join('');
 $('#pins').innerHTML = D.pins.slice().reverse().map(([d, by, t, pinner]) => li(`“${esc(t)}”`, dLabel(d), `${esc(by)}, pinned by ${esc(pinner)}`)).join('');
-$('#beloved').innerHTML = D.beloved.map(([c, by, t, d]) => li(`“${esc(t)}”`, c + ' ❤', `${esc(by)} • ${dLabel(d)}`)).join('');
+$('#beloved').innerHTML = D.beloved.map(([c, by, t, d]) => li(`“${esc(t)}”`, c + ' ' + (WA ? '😂' : '❤'), `${esc(by)} • ${dLabel(d)}`)).join('');
 $('#tragic').innerHTML = D.tragic.map(([c, by, t, d, e]) => li(`“${esc(t)}”`, c + ' ' + e, `${esc(by)} • ${dLabel(d)}`)).join('');
 
 // ---------------- DIVE GAME ----------------
@@ -608,8 +611,8 @@ function pickPrompts(daily) {
 function setDiver(total) { $('#diver').style.top = (22 + 74 * Math.min(1, total / 7000)) + '%'; $('#g-depth').textContent = `DEPTH ${fmt(total)} m`; }
 function startScreen(msg = '') {
   clearInterval(tick); setDiver(run ? run.total : 0); $('#g-step').textContent = 'PROMPT – / 7';
-  const played = store.get('fk-daily', {})[today];
-  $('#g-box').innerHTML = `<h3>Dive into Фортнайт клуб</h3>${msg}<p class="muted" style="margin:0;font-size:13.5px">Answers come from 35k real messages. Common answers (Даниал, бля, ❤) float at the top; deep cuts sink to 1000 m per prompt.</p>
+  const played = store.get(K + '-daily', {})[today];
+  $('#g-box').innerHTML = `<h3>Dive into ${esc(META.title)}</h3>${msg}<p class="muted" style="margin:0;font-size:13.5px">Answers come from ${fmt(G.total)} real messages. Common answers (${esc(P[0].name)}, ${esc(G.sww[0]?.[0] || '')}) float at the top; deep cuts sink to 1000 m per prompt.</p>
     <div class="cta" style="justify-content:flex-start"><button class="btn green" id="g-daily" ${played != null ? 'disabled' : ''}>📅 Daily dive${played != null ? ` (done: ${fmt(played)} m)` : ''}</button><button class="btn alt" id="g-practice">♾️ Practice</button></div>
     <span class="muted" style="font-size:12px">Daily seed: ${today}</span>`;
   $('#g-daily').onclick = () => begin(true); $('#g-practice').onclick = () => begin(false);
@@ -639,15 +642,15 @@ function answer(g, text) {
   btn.onclick = () => { run.i++; run.i < 7 ? ask() : finish(); }; btn.focus();
 }
 function finish() {
-  const board = store.get('fk-board', []);
-  board.push({m: run.total, d: today, k: run.daily ? 'Daily' : 'Practice'}); board.sort((a, b) => b.m - a.m); store.set('fk-board', board.slice(0, 10));
-  if (run.daily) { const dl = store.get('fk-daily', {}); dl[today] = run.total; store.set('fk-daily', dl); }
+  const board = store.get(K + '-board', []);
+  board.push({m: run.total, d: today, k: run.daily ? 'Daily' : 'Practice'}); board.sort((a, b) => b.m - a.m); store.set(K + '-board', board.slice(0, 10));
+  if (run.daily) { const dl = store.get(K + '-daily', {}); dl[today] = run.total; store.set(K + '-daily', dl); }
   drawBoard();
-  const code = `FKDIVE::${today}::${run.total}m::${run.log.map(x => x ? '🟦' : '⬛').join('')}`;
+  const code = `${K.toUpperCase()}DIVE::${today}::${run.total}m::${run.log.map(x => x ? '🟦' : '⬛').join('')}`;
   startScreen(`<p class="res"><b>Surfaced from ${fmt(run.total)} m.</b> ${tierOf(run.total / 7)} average.</p><p class="muted" style="margin:0;font-size:13px">Share it: <code id="g-code">${esc(code)}</code> <button class="btn alt" style="padding:4px 10px" id="g-copy">Copy</button></p>`);
   $('#g-copy').onclick = () => navigator.clipboard?.writeText(code).then(() => $('#g-copy').textContent = 'Copied', () => getSelection().selectAllChildren($('#g-code')));
 }
-function drawBoard() { const b = store.get('fk-board', []);
+function drawBoard() { const b = store.get(K + '-board', []);
   $('#g-board').innerHTML = b.length ? b.map(x => li(`${fmt(x.m)} m`, esc(x.k), dLabel(x.d))).join('') : '<li><span>No dives yet. Your best runs show up here.</span><span></span></li>'; }
 drawBoard(); startScreen();
 
@@ -657,21 +660,20 @@ const sailor = topList(elig, r('sw'), 1, 1)[0], night = topList(P, p => p.night,
 const zm = D.polls.find(p => p.tot > 100);
 const S = [
   {k: 'Season recap', big: fmt(G.total), txt: `messages in ${daysBetween(G.from_, G.to)} days. ${P.length} players dropped in. The chat was alive on ${G.activeDays} of those days.`, g: 'linear-gradient(150deg,#6d28d9,#1e1b4b)'},
-  {k: 'Identity crisis', big: `${D.titles.length} names`, txt: `The chat was renamed ${D.titles.length} times, including «${D.titles[1][2]}» and «${D.titles[3][2]}».`, q: D.titles.map(t => t[2]).join(' → '), g: 'linear-gradient(150deg,#0e7490,#082f49)'},
+  D.titles.length > 1 && {k: 'Identity crisis', big: `${D.titles.length} names`, txt: `The chat has had ${D.titles.length} names. Current one: «${D.titles.at(-1)[2]}».`, q: D.titles.map(t => t[2]).join(' → '), g: 'linear-gradient(150deg,#0e7490,#082f49)'},
   {k: 'The yapper', big: P[0].name, txt: `${fmt(P[0].n)} messages, ${pct(P[0].n, G.total)} of the whole chat. Then ${P[1].name} (${fmt(P[1].n)}) and ${P[2].name} (${fmt(P[2].n)}).`, g: 'linear-gradient(150deg,#b45309,#451a03)'},
   {k: 'Swearflation', big: `${sw(G.months[0]).toFixed(1)}% → ${sw(G.months.at(-1)).toFixed(1)}%`, txt: `Share of messages with a swear, first month vs this month. «${G.sww[0][0]}» alone: ${fmt(G.sww[0][1])} times. 2027 forecast: ${D.forecast.sw}%.`, g: 'linear-gradient(150deg,#be123c,#3f0d1a)'},
   {k: 'The great silence', big: `${gapD} days`, txt: `Nobody said a word from ${dLabel(D.gap.a[0])} to ${dLabel(D.gap.b[0])}. Then Fall '26 dropped ${fmt(D.sem.at(-1).n)} messages.`, g: 'linear-gradient(150deg,#0f766e,#042f2e)'},
   {k: 'Busiest day ever', big: fmt(G.busiest[0][1]), txt: `messages on ${dLabel(G.busiest[0][0])}. MVP: ${G.busiest[0][2]}.`, g: 'linear-gradient(150deg,#1d4ed8,#0b1437)'},
   {k: 'Firefight', big: `${D.fire.n}/min`, txt: `${D.fire.at}: the fastest minute in chat history. ${D.fire.who[0][0]} fired ${D.fire.who[0][1]} of them.`, g: 'linear-gradient(150deg,#c2410c,#2a0e03)'},
   {k: 'Rent free', big: D.gags[0].k, txt: `Mentioned ${fmt(D.gags[0].n)} times. ${D.gags[1].k} (${D.gags[1].n}) and ${D.gags[2].k} (${D.gags[2].n}) right behind. Top fan: ${D.gags[0].who}.`, q: D.gags[0].q ? `“${D.gags[0].q}” — ${D.gags[0].qBy}` : '', g: 'linear-gradient(150deg,#4d7c0f,#1a2e05)'},
-  {k: 'Калк', big: `${fmt(D.courses[0].n)}×`, txt: `${D.courses[0].k} is the most discussed course. ${D.courses[1].k}: ${D.courses[1].n}. Someone even pinned the definition.`, q: '“Калк это сленг для калькулятора”', g: 'linear-gradient(150deg,#0369a1,#0c1a33)'},
+  D.courses.length > 1 && {k: 'Most discussed course', big: `${fmt(D.courses[0].n)}×`, txt: `${D.courses[0].k} beats everything. ${D.courses[1].k}: ${D.courses[1].n}. Top complainer: ${D.courses[0].who}.`, q: D.courses[0].q ? `“${D.courses[0].q}” — ${D.courses[0].qBy}` : '', g: 'linear-gradient(150deg,#0369a1,#0c1a33)'},
   {k: 'Night shift', big: fmt(G.hours.slice(0, 5).reduce((a, b) => a + b, 0)), txt: `messages sent between midnight and 5 AM. ${night.name} posted ${night.night} of them.`, g: 'linear-gradient(150deg,#4c1d95,#0b0820)'},
   {k: 'Сапожник года', big: pct(sailor.sw, sailor.n), txt: `of ${sailor.name}'s messages contain a swear. Meanwhile ${clean.name} sent ${fmt(clean.n)} messages with ${clean.sw || 'zero'} swears.`, g: 'linear-gradient(150deg,#9f1239,#1c0610)'},
   {k: 'Speedrunner', big: secs(fast.medReply), txt: `${fast.name}'s median reply time. Blink and you missed it.`, g: 'linear-gradient(150deg,#0891b2,#06202a)'},
-  {k: 'So close', big: '14 / 20', txt: 'Даниал asked for 20 likes. The chat delivered 14. Still the most-reacted message of the season.', q: '“Если это сообщение набирает 20 лайков” — Даниал', g: 'linear-gradient(150deg,#a16207,#2a1503)'},
   zm && {k: 'Democracy', big: `${fmt(zm.tot)} votes`, txt: `The biggest poll ever: «${zm.q}» by ${zm.by}. Everything else got about 6.`, g: 'linear-gradient(150deg,#15803d,#052e16)'},
-  {k: 'Origin story', big: 'форнайт клуб?', txt: `Someone saw this chat on Кана's phone and asked the real question. Fortnite itself came up ${D.games.find(g => g.k === 'Фортнайт')?.n || 0} times in ${fmt(G.total)} messages.`, q: '“у меня челики когда видели эту группу спрашивали «у нас че форнайт клуб есть?»” — Кана', g: 'linear-gradient(150deg,#7c3aed,#0d0b1a)'},
-  {k: 'GG', big: 'Victory royale?', txt: `${WD[peak(G.wd)]} is the loudest day, ${peak(G.hours)}:00 the loudest hour. Open My Wrapped for your card, or dive the Фортнайт Dive.`, g: 'linear-gradient(150deg,#ca8a04,#4c1d95)'}
+  ...(META.slides || []),
+  {k: 'GG', big: 'Victory royale?', txt: `${WD[peak(G.wd)]} is the loudest day, ${peak(G.hours)}:00 the loudest hour. Open My Wrapped for your card, or play ${META.game}.`, g: 'linear-gradient(150deg,#ca8a04,#4c1d95)'}
 ].filter(Boolean);
 let si = 0, timer = null, paused = false;
 $('#prog').innerHTML = S.map(() => '<i><b></b></i>').join('');
@@ -695,6 +697,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeStory(); if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') show(si - 1);
 });
 
+$('#gamesSub').textContent = META.gamesSub || '';
+$('#impSub').textContent = `Share of messages, ${mLabel(D.impRange[0])}–${mLabel(D.impRange[1])} vs ${mLabel(D.impRange[2])}–${mLabel(D.impRange[3])}`;
+if (WA) {
+  $('#rxTitle').textContent = '😂 Funniest people (laughs triggered)';
+  $('#belTitle').textContent = '😂 Funniest messages';
+  $('#bffSub').textContent = 'Most back-to-back responses between two people (WhatsApp exports have no reply data)';
+  $('#debSub').textContent = 'Back-and-forth ping-pong under 3 minutes';
+  $('#reacts').innerHTML = ''; $('#ratio').innerHTML = '';
+}
+['reacts', 'ratio', 'fwd', 'pins', 'deep', 'tragic', 'polls', 'dejavu', 'retired', 'titles', 'debates', 'improved'].forEach(id => { const el = $('#' + id); if (el && !el.children.length) el.closest('.panel').hidden = true; });
 go(location.hash.slice(1) || 'dive');
 </script>
 </body>

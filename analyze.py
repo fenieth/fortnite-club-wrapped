@@ -1,12 +1,15 @@
 """Builds data.json for the Wrapped page from a Telegram history dump.
 
-Usage: python3 analyze.py <tg-dump.json> <out.json>
+Usage: python3 analyze.py <dump.json> <out.json> <chat-config.json>
+Works for Telegram dumps and for WhatsApp exports converted by wa_to_dump.py.
 The dump itself (raw chat) is never committed; only the aggregated output is.
 """
 import json, re, sys, collections, statistics, datetime as dt, random
 
 TZ = 5 * 3600  # Astana
-src, out = sys.argv[1], sys.argv[2]
+src, out, cfg_path = sys.argv[1], sys.argv[2], sys.argv[3]
+CFG = json.load(open(cfg_path, encoding='utf-8'))
+WA = CFG.get('kind') == 'whatsapp'
 D = json.load(open(src))
 U = D['users']
 ALL = sorted(D['msgs'], key=lambda m: m['id'])
@@ -16,7 +19,7 @@ byid = {m['id']: m for m in ALL}
 
 def nm(u):
     x = U.get(str(u))
-    return ((x[0] + ' ' + x[1]).strip() or x[2]) if x else 'Deleted'
+    return ((x[0] + ' ' + x[1]).strip('\u3164 ') or x[2]) if x else 'Deleted'
 
 
 def has_text(m): return len(re.sub(r'@\w+|\s', '', m['t'])) >= 3
@@ -59,6 +62,7 @@ CAMPUS = {'Уник': r'\bуник', 'Блоки': r'\bблок', 'Атриум'
           'Hall / Ballroom': r'\bhall\b|ballroom', 'Дом': r'\bдомой\b|\bдома\b'}
 GAGS = {'джиги': r'джиги', 'Канат': r'канат', 'Рахим': r'рахим', 'сесе': r'\bсесе', 'вымя': r'вымя|вымени', 'калк': r'калк',
         'Хамза': r'хамз', 'Галым': r'галым', 'нуко': r'нуко', 'фортнайт': r'фортнайт|fortnite', 'уник': r'\bуник', 'кайф': r'\bкайф'}
+GAGS = CFG.get('gags', GAGS)
 GAMES = {'Фортнайт': r'фортнайт|fortnite', 'Майн': r'\bмайн\b|minecraft|майнкрафт', 'Дота': r'\bдот[аеуы]|dota', 'Клеш': r'клеш|clash',
          'CS2': r'\bкс2|cs2|\bксго', 'GTA': r'\bгта|\bgta', 'Шахматы': r'шахмат|chess', 'Аэрохоккей': r'аэрохоккей'}
 
@@ -78,7 +82,7 @@ all_words = collections.Counter()
 for u in members:
     P[u] = dict(n=0, h=[0] * 24, wd=[0] * 7, days=set(), chars=0, textn=0, q=0, sw=0, night=0, morn=0, st=0, ci=0, vo=0, ph=0, gif=0,
                 laugh=0, ed=0, fw=0, reacts=0, repTo=collections.Counter(), repGot=0, delays=[], long='', words=collections.Counter(),
-                stk=collections.Counter(), ignored=0, months=collections.Counter(), last='', kz=0)
+                stk=collections.Counter(), ignored=0, dele=0, months=collections.Counter(), last='', kz=0)
 for m in R:
     p = P[m['u']]; L = loc(m['d'])
     p['n'] += 1; p['h'][L.hour] += 1; p['wd'][L.weekday()] += 1; p['days'].add(day(m['d'])); p['months'][mon(m['d'])] += 1
@@ -95,6 +99,7 @@ for m in R:
     p['ci'] += md == 'circle'; p['vo'] += md == 'voice'; p['ph'] += md == 'photo'; p['gif'] += md == 'gif'
     if LAUGH.search(m['t']): p['laugh'] += 1
     if KZ_LET.search(m['t']) or KZ_WORDS.search(m['t']): p['kz'] += 1
+    p['dele'] += md == 'deleted'
     p['ed'] += bool(m['e']); p['fw'] += bool(m['f']); p['reacts'] += m['rx']
     if not m['f'] and 'http' not in m['t'] and len(m['t']) > len(p['long']): p['long'] = m['t']
     if not m['f']:
@@ -124,7 +129,7 @@ for i, u in enumerate(members):
     people.append(dict(
         name=nm(u), n=p['n'], rank=i + 1, h=p['h'], wd=p['wd'], days=len(p['days']), streak=streak(p['days']),
         avgLen=round(p['chars'] / max(1, p['textn'])), q=p['q'], sw=p['sw'], night=p['night'], morn=p['morn'], st=p['st'], ci=p['ci'],
-        vo=p['vo'], ph=p['ph'], gif=p['gif'], laugh=p['laugh'], ed=p['ed'], fw=p['fw'], kz=p['kz'], reacts=p['reacts'], repGot=p['repGot'],
+        vo=p['vo'], ph=p['ph'], dele=p['dele'], gif=p['gif'], laugh=p['laugh'], ed=p['ed'], fw=p['fw'], kz=p['kz'], reacts=p['reacts'], repGot=p['repGot'],
         medReply=round(statistics.median(p['delays'])) if p['delays'] else None, ignored=p['ignored'],
         buddies=[[nm(k), v] for k, v in p['repTo'].most_common(3)],
         long=short(p['long'], 160), longLen=len(p['long']), first=day(min(m['d'] for m in R if m['u'] == u)),
@@ -153,8 +158,8 @@ per_min = collections.Counter(m['d'] // 60 for m in R)
 fm, fc = per_min.most_common(1)[0]
 fire_top = collections.Counter(nm(m['u']) for m in R if m['d'] // 60 == fm).most_common(3)
 gap = max(((b['d'] - a['d'], a, b) for a, b in zip(R, R[1:])), key=lambda x: x[0])
-edits = [(m['e'] - m['d'], m) for m in R if m['e'] and m['e'] > m['d'] and has_text(m)]
-eg, em = max(edits, key=lambda x: x[0])
+edits = [(m['e'] - m['d'], m) for m in R if m['e'] and m['e'] > m['d'] + 1 and has_text(m)]  # WhatsApp has no edit times
+eg, em = max(edits, key=lambda x: x[0]) if edits else (0, None)
 
 qs = collections.Counter(re.sub(r'[^\wа-яёәғқңөұүһі ]', '', m['t'].lower()).strip() for m in R if '?' in m['t'] and 4 <= len(m['t']) <= 40)
 dejavu = [[q + '?', c] for q, c in qs.most_common(12) if len(q) >= 3][:6]
@@ -215,7 +220,7 @@ bffs = [[a, b, c] for (a, b), c in pairs.most_common(8)]
 monthly = {mo: [[nm(u), c] for u, c in collections.Counter(m['u'] for m in R if mon(m['d']) == mo).most_common(10)] for mo in months}
 busy_months = [mo for mo in months if mcount[mo] >= 50]
 regulars = sorted(([p['name'], sum(1 for mo in busy_months if p['months'].get(mo)), len(busy_months)] for p in people), key=lambda x: -x[1])[:8]
-y1 = [mo for mo in months if mo <= '2025-12']; y2 = [mo for mo in months if mo >= '2026-08']
+y1, y2 = months[:max(1, len(months) // 3)], months[-max(1, len(months) // 3):]
 t1 = sum(mcount[mo] for mo in y1); t2 = sum(mcount[mo] for mo in y2)
 improved = sorted(([p['name'], round(100 * sum(p['months'].get(mo, 0) for mo in y1) / t1, 1), round(100 * sum(p['months'].get(mo, 0) for mo in y2) / t2, 1)]
                    for p in people if p['n'] >= 100), key=lambda x: x[1] - x[2])[:6]
@@ -268,7 +273,7 @@ def find_root(m):
 threads = collections.defaultdict(list)
 for m in R:
     if m['r']: threads[find_root(m)['id']].append(m)
-deep = sorted(threads.items(), key=lambda kv: -len(kv[1]))[:6]
+deep = [] if WA else sorted(threads.items(), key=lambda kv: -len(kv[1]))[:6]  # stand-in replies chain everything
 deep = [[len(v) + 1, len({m['u'] for m in v} | {byid[k]['u']}), nm(byid[k]['u']), short(byid[k]['t'] or '[' + byid[k]['md'] + ']', 90), day(byid[k]['d'])] for k, v in deep]
 
 # ---------------- polls / pins / msgs ----------------
@@ -278,7 +283,7 @@ fwd = collections.Counter(D['chats'].get(str(m['f'])) or (nm(m['f']) if str(m['f
 domains = collections.Counter(re.sub(r'^(www\.|m\.)', '', x).replace('vm.tiktok', 'tiktok').replace('vt.tiktok', 'tiktok').replace('youtu.be', 'youtube.com')
                               for m in R for x in re.findall(r'https?://([^/\s]+)', m['t']))
 pins = [[day(p['d']), nm(byid[p['pin']]['u']) if p['pin'] in byid else '?',
-         short(byid[p['pin']]['t'] or '[' + byid[p['pin']]['md'] + ']', 110) if p['pin'] in byid else '[deleted]', nm(p['u'])] for p in ALL if p['a'] == 'PinMessage']
+         short(byid[p['pin']]['t'] or '[' + byid[p['pin']]['md'] + ']', 110) if p['pin'] in byid else '[deleted]', nm(p['u'])] for p in ALL if p['a'] == 'PinMessage' and p['pin'] in byid]
 beloved = [[m['rx'], nm(m['u']), short(m['t'] or '[' + m['md'] + ']', 110), day(m['d'])] for m in sorted((m for m in R if has_text(m) or m['md']), key=lambda m: -m['rx'])[:8]]
 SAD = {'😭', '👎', '🤡', '💩', '😢', '🤮', '💔', '🥴'}
 tragic = sorted(([sum(c for e, c in m['re'] if e in SAD), nm(m['u']), short(m['t'] or '[' + m['md'] + ']', 110), day(m['d']),
@@ -303,12 +308,13 @@ game = [
 data = dict(
     g=dict(total=total, members=len(people), from_=day(first_d), to=day(last_d), activeDays=len(dcount), months=months, mcount=[mcount[mo] for mo in months],
            swMonth=[sw_month[mo] for mo in months], totSw=sum(m['sw'] for m in R), laughs=sum(bool(LAUGH.search(m['t'])) for m in R),
-           replies=sum(bool(m['r']) for m in R), edited=sum(bool(m['e']) for m in R), fwd=sum(bool(m['f']) for m in R), words=sum(len(m['t'].split()) for m in R),
+           replies=sum(bool(m['r']) for m in R), edited=sum(bool(m['e']) for m in R), deleted=sum(m['md'] == 'deleted' for m in R), fwd=sum(bool(m['f']) for m in R), words=sum(len(m['t'].split()) for m in R),
            media=dict(media.most_common()), react=react_tot.most_common(12), hours=hours, wd=wd, busiest=busiest,
            stickers=collections.Counter(m['se'] for m in R if m['se']).most_common(8), sww=collections.Counter(w.lower() for m in R for w in SW.findall(m['t'])).most_common(10)),
     sem=semesters, fire=dict(n=fc, at=loc(fm * 60).strftime('%Y-%m-%d %H:%M'), who=fire_top),
     gap=dict(sec=gap[0], a=[day(gap[1]['d']), nm(gap[1]['u']), short(gap[1]['t'] or gap[1]['md'], 80)], b=[day(gap[2]['d']), nm(gap[2]['u']), short(gap[2]['t'] or gap[2]['md'], 80)]),
-    edit=dict(sec=eg, who=nm(em['u']), t=short(em['t'], 100), d=day(em['d'])), dejavu=dejavu,
+    edit=dict(sec=eg, who=nm(em['u']), t=short(em['t'], 100), d=day(em['d'])) if em else None, dejavu=dejavu,
+    impRange=[y1[0], y1[-1], y2[0], y2[-1]], meta=CFG,
     courses=count_map(COURSES), panic=count_map(PANIC), campus=count_map(CAMPUS), gags=count_map(GAGS), games=count_map(GAMES),
     lang=lang.most_common(), smash=smash, laugh=[lh, nm(lm['u']), short(lm['t'], 80)], forecast=dict(sw=forecast_sw, slope=round(slope, 2)),
     words=[[w, c] for w, c in all_words.most_common(40)], topicMonth=topic_month, bffs=bffs,
